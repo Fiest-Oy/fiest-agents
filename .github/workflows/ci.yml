@@ -1,0 +1,24 @@
+name: Validate agent resources
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify packaging boundaries and reproducibility
+        run: python3 -m unittest discover -s tests -p 'test_*.py'
+      - name: Check the committed Claude plugin matches its sources
+        run: python3 scripts/build_packages.py --check-claude-plugin
+      - name: Build complete provider bundles
+        run: python3 scripts/build_packages.py --output "${RUNNER_TEMP}/fiest-agents-build"

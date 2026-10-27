@@ -1,0 +1,26 @@
+{
+  "name": "fiest",
+  "version": "0.2.3",
+  "description": "Review sales, refunds, orders and stock in your Fiest restaurant, and prepare menu, task, campaign and invoice changes for your approval.",
+  "author": {
+    "name": "Fiest Oy",
+    "email": "info@fiest.io",
+    "url": "https://fiest.io"
+  },
+  "homepage": "https://fiest.io",
+  "keywords": [
+    "restaurants",
+    "menus",
+    "orders",
+    "inventory",
+    "accounting"
+  ],
+  "displayName": "Fiest Business",
+  "icon": "./assets/fiest-restaurants.png",
+  "privacyPolicyUrl": "https://fiest.io/en/privacy-policy",
+  "documentationUrl": "https://docs.fiest.io/mcp",
+  "supportUrl": "https://fiest.io/en/contact",
+  "termsOfServiceUrl": "https://fiest.io/en/terms-of-service",
+  "license": "MIT",
+  "repository": "https://github.com/Fiest-Oy/fiest-agents"
+}

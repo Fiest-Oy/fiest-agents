@@ -1,0 +1,53 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "fiest",
+  "version": "0.2.3",
+  "description": "Connect your Fiest restaurant to review sales, orders, refunds, inventory and menus, and make approved menu changes.",
+  "author": {
+    "name": "Fiest Oy",
+    "email": "info@fiest.io",
+    "url": "https://fiest.io"
+  },
+  "homepage": "https://fiest.io",
+  "keywords": [
+    "restaurants",
+    "menus",
+    "orders",
+    "inventory",
+    "accounting"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Fiest Business",
+        "shortDescription": "Run your restaurant with Fiest",
+        "longDescription": "For restaurant owners, managers and staff. Connect your Fiest account to explore sales, accounting summaries, orders, refund history, inventory, menus and opening hours.\n\nIncludes the fiest-mcp skill for reports and reviewed restaurant workflows, including menus, schedules, campaigns, surplus, tasks, inventory imports, documents and customer invoicing when enabled. Access follows your current Fiest permissions and the workflows enabled for your connection. Changes require the approval mechanism shown by Fiest; campaign and surplus proposals require confirmation on the Fiest review page.",
+        "developerName": "Fiest Oy",
+        "category": "Business & Operations",
+        "capabilities": [
+          "Restaurant reporting",
+          "Order and refund inspection",
+          "Inventory reads",
+          "Approved catalog and menu changes"
+        ],
+        "websiteURL": "https://fiest.io",
+        "supportURL": "https://fiest.io/en/contact",
+        "privacyPolicyURL": "https://fiest.io/en/privacy-policy",
+        "termsOfServiceURL": "https://fiest.io/en/terms-of-service",
+        "defaultPrompt": [
+          "Explain what my Fiest connection can access.",
+          "Review my restaurant’s sales and refunds for an explicit completed business period.",
+          "Help me plan a new inactive menu draft."
+        ],
+        "brandColor": "#181818",
+        "brandColorDark": "#FAFAFA",
+        "composerIcon": "./assets/fiest-restaurants.png",
+        "composerIconDark": "./assets/fiest-restaurants.png",
+        "logo": "./assets/fiest-restaurants.png",
+        "logoDark": "./assets/fiest-restaurants.png"
+      }
+    }
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Fiest-Oy/fiest-agents"
+}

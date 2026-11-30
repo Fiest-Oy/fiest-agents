@@ -8,36 +8,52 @@ The build and CI perform no uploads, deployments or publication.
 1. Make changes on a branch in the private preparation repository and review them
    through a PR. Keep development commits and PR records there. Do not open
    preparation PRs in the repository reserved for the first public snapshot.
-2. Edit canonical files under `skills/` and `providers/`. For a skill update,
-   raise its metadata version and the provider package version, then rebuild both
-   providers. Do not edit generated copies in `plugins/fiest/`.
+2. Edit provider files under `providers/`. Skills are edited in fiest-services
+   and copied into `skills/` with `bun run mcp:skill:sync -- --agents-root
+   <this checkout>` there, which refuses a changed skill without a higher
+   metadata version. For a skill or adapter update, raise that package's
+   `packageVersion` in `catalog.json` and in every provider manifest of the
+   package, then rebuild. Do not edit generated copies in `plugins/` or `cursor/`.
 3. Run these commands from the repository root:
 
    ```sh
-   python3 scripts/build_packages.py --sync-claude-plugin
+   python3 scripts/build_packages.py --sync-plugins
    python3 -m unittest discover -s tests -p 'test_*.py'
-   python3 scripts/build_packages.py --check-claude-plugin
+   python3 scripts/build_packages.py --check-plugins
    python3 scripts/build_packages.py --output dist/review
    claude plugin validate --strict --profile directory plugins/fiest
+   claude plugin validate --strict --profile directory plugins/fiest-app
    ```
 
    Use a fresh output directory for every build. Keep its checksum manifest.
    The sync command updates expected plugin files, refuses symlinks and extra
-   files, and never deletes files. CI checks the complete committed plugin.
-4. Load the exact plugin with `claude --plugin-dir ./plugins/fiest`. Check that
-   `fiest-mcp` and its references load, the MCP endpoint is correct, and synthetic
-   workflow examples preserve approval and retry rules. Local validation does
-   not replace the portal's validation and security scan.
+   files, and never deletes files. CI checks the complete committed plugins and
+   the Cursor marketplace.
+4. Load the exact plugin with `claude --plugin-dir ./plugins/fiest` or
+   `claude --plugin-dir ./plugins/fiest-app`. Check that the skill and its
+   references load, the MCP endpoint is correct, and synthetic workflow examples
+   preserve approval and retry rules. Local validation does not replace the
+   portal's validation and security scan.
 5. Check provider schemas when their metadata changes. Reuse existing server
    acceptance evidence for packaging-only changes. Server changes need their own
    beta acceptance and production release checks; a README edit does not require
    another production write test.
 
-Package `0.2.3` uses skill `0.5.2`. The published OpenAI `0.2.2` artifact contains
-skill `0.5.1` and remains unchanged. Upload the new package through OpenAI's
+Package `fiest` `0.2.3` uses skill `fiest-mcp` `0.5.2`. The published OpenAI
+`0.2.2` artifact contains skill `0.5.1` and remains unchanged. Upload the new package through OpenAI's
 version-update flow; source changes alone do not update a provider listing.
 Keep reviewer-only metadata outside this repository and preserve the existing
 OAuth configuration and scopes for a skill-only update.
+
+Package `fiest-app` `0.1.0` uses skill `fiest-app-mcp` `0.1.0`. Its server is in
+private beta and it has no provider listing. Any OpenAI, Claude directory or
+Cursor marketplace submission for it, like making the repository public, is a
+separate step that needs explicit approval. Confirm its OpenAI category and
+consumer policy links before a submission.
+
+The Cursor marketplace (`.cursor-plugin/marketplace.json`) lists both packages'
+Cursor plugins from `cursor/`. Committing it publishes nothing; submitting it to
+Cursor's marketplace is a separate, approved step.
 
 ## Prepare the first public snapshot
 

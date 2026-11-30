@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "fiest-app": {
+      "type": "streamable-http",
+      "url": "https://app-mcp.fiest.io/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "baseScopes": ["offline_access"],
+            "defaultScopes": [
+              "fiest.consumer.rewards.read",
+              "fiest.consumer.bookings.read",
+              "fiest.consumer.bookings.write",
+              "fiest.consumer.history.read",
+              "offline_access"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

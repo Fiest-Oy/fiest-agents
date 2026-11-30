@@ -18,7 +18,7 @@ jobs:
           persist-credentials: false
       - name: Verify packaging boundaries and reproducibility
         run: python3 -m unittest discover -s tests -p 'test_*.py'
-      - name: Check the committed Claude plugin matches its sources
-        run: python3 scripts/build_packages.py --check-claude-plugin
+      - name: Check the committed Claude and Cursor plugins and the Cursor marketplace
+        run: python3 scripts/build_packages.py --check-plugins
       - name: Build complete provider bundles
         run: python3 scripts/build_packages.py --output "${RUNNER_TEMP}/fiest-agents-build"

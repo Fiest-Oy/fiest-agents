@@ -1,0 +1,10 @@
+{
+  "source": "fiest-services skills/fiest-app-mcp",
+  "notice": "skills/fiest-app-mcp is generated. Edit it in fiest-services and run bun run mcp:skill:sync there.",
+  "skill": "fiest-app-mcp",
+  "version": "0.1.0",
+  "fingerprint": "856087b523c82c0e44db490ec8b86467d231493fa3e7396fa1e80094cfa222a6",
+  "files": {
+    "SKILL.md": "8ac392960b4c791264c3a165531ad6caa06304f420bee089321077e24e1d1991"
+  }
+}

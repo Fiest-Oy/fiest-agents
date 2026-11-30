@@ -1,7 +1,18 @@
 {
-  "name": "fiest",
-  "packageVersion": "0.2.3",
-  "skills": [
-    "fiest-mcp"
+  "packages": [
+    {
+      "name": "fiest",
+      "packageVersion": "0.2.3",
+      "skills": [
+        "fiest-mcp"
+      ]
+    },
+    {
+      "name": "fiest-app",
+      "packageVersion": "0.1.0",
+      "skills": [
+        "fiest-app-mcp"
+      ]
+    }
   ]
 }

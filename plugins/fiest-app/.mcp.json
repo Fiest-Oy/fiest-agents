@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "fiest-app": {
+      "type": "http",
+      "url": "https://app-mcp.fiest.io/mcp"
+    }
+  }
+}

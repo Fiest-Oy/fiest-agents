@@ -52,9 +52,9 @@ npx skills add fiest-oy/fiest-agents
 This installs the two skills without the MCP servers; connect the server in
 your AI app as well.
 
-**ChatGPT:** Fiest Business is in the ChatGPT app directory. Fiest's listing
-follows when its private beta opens. Until then, add
-`https://app-mcp.fiest.io/mcp` as a custom connector.
+**ChatGPT:** [Fiest Business](https://chatgpt.com/plugins/plugin_asdk_app_6ac08d98f5f88191ade487a6338da8a8)
+is in the ChatGPT plugin directory. Fiest is in OpenAI's review; until it is
+listed, add `https://app-mcp.fiest.io/mcp` as a custom connector.
 
 ## What they can do
 

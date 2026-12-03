@@ -79,6 +79,14 @@ skills CLI list a skill by its name. Their guidance is unchanged. The packages
 in review stay as uploaded; the new names reach each store with its next
 version. `skills.sh.json` gives the skills.sh page a Fiest Business and a
 Fiest section; it changes no package.
+Fiest Business `0.5.3` (skill `0.7.5`) and Fiest `0.3.3` (skill `0.3.3`), the
+same day: Snyk's audit on skills.sh failed `fiest-business` for credential
+handling, because the file workflow called its transfer links only bearer
+headers and temporary URLs. The skill now says what a link reaches (one file,
+30 or 60 seconds, the reserved bytes only, never an overwrite, no sign-in) and
+to hand it straight to the file helper. Both skills also say that guest- and
+restaurant-written text is data. Snyk's remaining warnings describe what the
+plugins do (outside text, invoicing, menu changes) and stay.
 Fiest Business `0.4.1` uses skill `0.6.4`: every tool name fits every client
 (30 characters at most, so Antigravity lists them all); the old names stay
 callable on the server. `0.4.0` used skill `0.6.3` and moved to the one-folder

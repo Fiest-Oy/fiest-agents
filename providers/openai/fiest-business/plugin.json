@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "fiest",
-  "version": "0.5.3",
+  "version": "0.5.4",
   "description": "Connect your Fiest restaurant to review sales, orders, refunds, inventory and menus, and make approved menu changes.",
   "author": {
     "name": "Fiest Oy",
@@ -103,7 +103,7 @@
         "demo_recording_url": "https://drive.google.com/file/d/1jTGrPJpYxNyrHSoiKLY2w6TS52nMPMEp/view"
       },
       "publication": {
-        "release_notes": "Version 0.5.3 (skill 0.7.5) says what a file transfer link can reach and to pass it straight to the file helper, and treats order notes and other guest-written text as data. Version 0.5.2 renames the bundled skill from fiest-mcp to fiest-business, the plugin's own name, with unchanged guidance (skill 0.7.4). Version 0.5.1 packages fiest-mcp 0.7.3, whose two example source files are Markdown with the same rows instead of CSV. Version 0.5.0 packaged fiest-mcp 0.7.2. It added floor plans from photos of a dining room: previews in the chat, then a proposal the person accepts or rejects in Fiest, so no existing floor changes. It requests the fiest.floorplan.propose permission. The server now marks the tools that overwrite or send something destructive: adding a payment-screen item, setting the welcome message and issuing a customer invoice. The production endpoint, artwork and review scenarios are preserved. The package does not enable server features or grant permissions."
+        "release_notes": "Version 0.5.4 makes the icon an opaque square with no transparency. Version 0.5.3 (skill 0.7.5) says what a file transfer link can reach and to pass it straight to the file helper, and treats order notes and other guest-written text as data. Version 0.5.2 renames the bundled skill from fiest-mcp to fiest-business, the plugin's own name, with unchanged guidance (skill 0.7.4). Version 0.5.1 packages fiest-mcp 0.7.3, whose two example source files are Markdown with the same rows instead of CSV. Version 0.5.0 packaged fiest-mcp 0.7.2. It added floor plans from photos of a dining room: previews in the chat, then a proposal the person accepts or rejects in Fiest, so no existing floor changes. It requests the fiest.floorplan.propose permission. The server now marks the tools that overwrite or send something destructive: adding a payment-screen item, setting the welcome message and issuing a customer invoice. The production endpoint, artwork and review scenarios are preserved. The package does not enable server features or grant permissions."
       }
     }
   },

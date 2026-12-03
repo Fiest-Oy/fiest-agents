@@ -15,7 +15,7 @@
       "description": "Review sales, refunds, orders and stock in your Fiest restaurant, and prepare menu, task, campaign and invoice changes for your approval."
     },
     {
-      "name": "fiest",
+      "name": "fiest-app",
       "source": "./plugins/fiest",
       "description": "Find restaurants that use Fiest, check their menus and allergens, book or cancel a table, and see your own stamps and rewards with your Fiest account."
     }

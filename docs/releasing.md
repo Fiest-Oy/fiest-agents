@@ -101,6 +101,11 @@ too close to another listed plugin, so the plugin installs as `fiest-app`, the
 name its OpenAI package already had (`fiest-app@fiest-agents`). Its folder stays
 `plugins/fiest`, because Claude's submission is locked to it, and its skill
 stays `fiest`. `PLUGIN_NAMES` in the validator maps folder to name.
+Fiest `0.3.5`, the same day: shown as "Fiest App" in Claude, Cursor and
+Antigravity, the name of the Fiest consumer connector in Claude's directory
+(the live restaurant connector there is called "Fiest"). ChatGPT keeps "Fiest"
+from providers/openai. Claude kept the name the plugin was first submitted
+with, so the submission is withdrawn and submitted again.
 Fiest Business `0.5.4`, the same day: Claude's directory blocked 0.5.3 for
 "images or fonts that the automated review can't check", naming the icon. It
 was a rounded square with transparent corners (RGBA); Fiest's opaque RGB icon

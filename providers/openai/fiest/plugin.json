@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "fiest-app",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Find restaurants that use Fiest, check their menus and allergens, book or cancel a table, and see your own stamps and rewards with your Fiest account.",
   "author": {
     "name": "Fiest Oy",
@@ -21,7 +21,7 @@
       "interface": {
         "displayName": "Fiest",
         "shortDescription": "Restaurants, tables, rewards",
-        "longDescription": "For people who eat at restaurants that use Fiest. Sign in with your Fiest account to find restaurants, read their menus, prices, dietary tags, allergens and opening hours, find and book a table, list or cancel your own bookings, and see your stamps, rewards and passes.\n\nIncludes the fiest-app-mcp skill for searching, booking and suggestions from your taste profile. Every request needs you signed in, and access follows the permissions you approved. Nothing is booked or cancelled until you confirm the exact plan Fiest prepared. Ordering, payment and redeeming rewards stay in the Fiest app.",
+        "longDescription": "For people who eat at restaurants that use Fiest. Sign in with your Fiest account to find restaurants, read their menus, prices, dietary tags, allergens and opening hours, find and book a table, list or cancel your own bookings, and see your stamps, rewards and passes.\n\nIncludes the fiest skill for searching, booking and suggestions from your taste profile. Every request needs you signed in, and access follows the permissions you approved. Nothing is booked or cancelled until you confirm the exact plan Fiest prepared. Ordering, payment and redeeming rewards stay in the Fiest app.",
         "developerName": "Fiest Oy",
         "category": "Travel",
         "capabilities": [

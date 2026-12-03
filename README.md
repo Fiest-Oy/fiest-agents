@@ -7,8 +7,8 @@ a rule, manifests for Claude, Cursor, OpenAI and Antigravity, and its artwork.
 
 | Plugin | For | MCP server | Skill |
 | --- | --- | --- | --- |
-| [Fiest Business](plugins/fiest-business/README.md) (`fiest-business`) | Restaurant owners, managers and staff | `https://mcp.fiest.io/mcp` | `fiest-mcp` 0.7.2 |
-| [Fiest](plugins/fiest/README.md) (`fiest`) | People who eat at Fiest restaurants | `https://app-mcp.fiest.io/mcp` | `fiest-app-mcp` 0.2.0 |
+| [Fiest Business](plugins/fiest-business/README.md) (`fiest-business`) | Restaurant owners, managers and staff | `https://mcp.fiest.io/mcp` | `fiest-business` 0.7.4 |
+| [Fiest](plugins/fiest/README.md) (`fiest`) | People who eat at Fiest restaurants | `https://app-mcp.fiest.io/mcp` | `fiest` 0.3.2 |
 
 Fiest hosts both MCP servers, using Streamable HTTP and OAuth. You sign in with
 your Fiest account, and Fiest checks your permissions on every request.
@@ -43,6 +43,15 @@ unzip -q dist/agy/fiest-business-antigravity-*.zip -d dist/agy/fiest-business
 agy plugin install dist/agy/fiest-business
 ```
 
+**Skills only, in any agent** ([skills.sh](https://skills.sh/fiest-oy/fiest-agents)):
+
+```sh
+npx skills add fiest-oy/fiest-agents
+```
+
+This installs the two skills without the MCP servers; connect the server in
+your AI app as well.
+
 **ChatGPT:** Fiest Business is in the ChatGPT app directory. Fiest's listing
 follows when its private beta opens. Until then, add
 `https://app-mcp.fiest.io/mcp` as a custom connector.
@@ -70,6 +79,7 @@ in chat.
 | `providers/openai/<name>/` | OpenAI package manifests. |
 | `plugins/<name>/skill-source.json` | Which Fiest Services skill version was copied in, with each file's hash |
 | `.claude-plugin/marketplace.json`, `.cursor-plugin/marketplace.json` | The marketplaces listing both plugins |
+| `skills.sh.json` | The section titles on the [skills.sh page](https://skills.sh/fiest-oy/fiest-agents); display only |
 | `scripts/fiest_agents.py` | Validation and the OpenAI and Antigravity packages; standard library only |
 | `docs/` | [Architecture](docs/architecture.md), [adding a plugin](docs/add-a-plugin.md), [releasing](docs/releasing.md) and [comparable repositories](docs/research.md) |
 

@@ -89,7 +89,7 @@ class Validate(unittest.TestCase):
 
     def test_a_hand_edited_skill_is_caught(self) -> None:
         def mutate(root: Path) -> None:
-            skill = root / "plugins/fiest/skills/fiest-app-mcp/SKILL.md"
+            skill = root / "plugins/fiest/skills/fiest/SKILL.md"
             skill.write_text(skill.read_text() + "\nAn edit made here.\n")
 
         self.assertRefused(mutate, "differs from its skill-source.json")
@@ -262,10 +262,10 @@ class PackageOpenAI(unittest.TestCase):
             with zipfile.ZipFile(by_name["fiest"]) as zipped:
                 names = set(zipped.namelist())
                 manifest = json.loads(zipped.read("plugin.json"))
-            self.assertTrue({"plugin.json", "mcp.json", "LICENSE", "NOTICE.md", "skills/fiest-app-mcp/SKILL.md", "assets/fiest.png"} <= names)
+            self.assertTrue({"plugin.json", "mcp.json", "LICENSE", "NOTICE.md", "skills/fiest/SKILL.md", "assets/fiest.png"} <= names)
             self.assertEqual(manifest["name"], "fiest-app")
             with zipfile.ZipFile(by_name["fiest-business"]) as zipped:
-                self.assertIn("skills/fiest-mcp/references/rewards.md", zipped.namelist())
+                self.assertIn("skills/fiest-business/references/rewards.md", zipped.namelist())
 
     def test_an_existing_output_is_refused(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -286,7 +286,7 @@ class PackageOpenAI(unittest.TestCase):
                 names = set(zipped.namelist())
                 manifest = json.loads(zipped.read("plugin.json"))
                 servers = json.loads(zipped.read("mcp_config.json"))["mcpServers"]
-            self.assertTrue({"plugin.json", "mcp_config.json", "README.md", "LICENSE", "NOTICE.md", "rules/approved-changes-only.md", "skills/fiest-mcp/SKILL.md", "assets/fiest-restaurants.png"} <= names)
+            self.assertTrue({"plugin.json", "mcp_config.json", "README.md", "LICENSE", "NOTICE.md", "rules/approved-changes-only.md", "skills/fiest-business/SKILL.md", "assets/fiest-restaurants.png"} <= names)
             # The other clients' files would only draw "never loaded" warnings.
             self.assertFalse({".mcp.json", "mcp.json", "rules/approved-changes-only.mdc"} & names)
             self.assertFalse(any(name.startswith((".claude-plugin/", ".cursor-plugin/", "openai/", ".antigravity-plugin/")) for name in names))

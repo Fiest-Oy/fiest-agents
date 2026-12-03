@@ -10,7 +10,7 @@ The build and CI perform no uploads, deployments or publication.
    preparation PRs in the repository reserved for the first public snapshot.
 2. The skills are copied from the private Fiest Services repository, where each
    is kept beside the MCP tools it describes and checked against them:
-   `skills/fiest-mcp` for Fiest Business and `skills/fiest-app-mcp` for Fiest.
+   `skills/fiest-business` for Fiest Business and `skills/fiest` for Fiest.
    Never edit `plugins/*/skills/` here. Change a skill in Services (raising its
    metadata version), then run `bun run mcp:skill:sync -- --agents-root <this
    checkout>` there; it replaces the plugin's `skills/<skill>` folder and its
@@ -72,6 +72,13 @@ longer accepts `.csv`. Before that, `6f4f1c1` moved each plugin's OpenAI
 `plugin.json` and `mcp.json` to `providers/openai/<plugin>`, because Claude Code
 can load an `openai/mcp.json` inside the plugin folder. OpenAI's 0.5.0 upload
 stays as it is; 0.5.1 changes only the skill's example files.
+Fiest Business `0.5.2` uses skill `0.7.4` and Fiest `0.3.2` uses skill `0.3.2`
+(3 December 2026): the skills take their plugins' names, `fiest-business`
+(was `fiest-mcp`) and `fiest` (was `fiest-app-mcp`), because skills.sh and the
+skills CLI list a skill by its name. Their guidance is unchanged. The packages
+in review stay as uploaded; the new names reach each store with its next
+version. `skills.sh.json` gives the skills.sh page a Fiest Business and a
+Fiest section; it changes no package.
 Fiest Business `0.4.1` uses skill `0.6.4`: every tool name fits every client
 (30 characters at most, so Antigravity lists them all); the old names stay
 callable on the server. `0.4.0` used skill `0.6.3` and moved to the one-folder

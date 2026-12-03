@@ -1,11 +1,11 @@
 {
-  "source": "fiest-services skills/fiest-mcp",
-  "notice": "skills/fiest-mcp is copied from fiest-services. Edit it there and run bun run mcp:skill:sync -- --agents-root <this checkout>.",
-  "skill": "fiest-mcp",
-  "version": "0.7.3",
-  "fingerprint": "a7600d43f9531d7ec4f77cd7b6838765a2ddb00ca3cdc299bd46640857bc296f",
+  "source": "fiest-services skills/fiest-business",
+  "notice": "skills/fiest-business is copied from fiest-services. Edit it there and run bun run mcp:skill:sync -- --agents-root <this checkout>.",
+  "skill": "fiest-business",
+  "version": "0.7.4",
+  "fingerprint": "fdc423873af13bb21b77acb06ed15633315f5920d4fe9d28a7ec5d7a8950a118",
   "files": {
-    "SKILL.md": "6b0c12cd56ee2b7f8e92ee41137e197db2ac717f40736c2d8ec17e458bf15b89",
+    "SKILL.md": "5bf1a7edfe7993fa703a57260c60bd5c8a71584e88a3b2613b70f92a331272c1",
     "examples/purchase-source.md": "63b9228d0869ac0ef0a8d8e47e3ddb7bcffb52f3eca66fca169889a1de75cc21",
     "examples/purchase.json": "d5196f077048d15d43aae862a2e9920fa0889407dc7858641a001b2658defcae",
     "examples/stock-setup.json": "98fd047e27ef867608249b54cc7925a23da912372125a9ccd4e5b19002449410",

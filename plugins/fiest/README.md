@@ -2,7 +2,7 @@
 
 Fiest connects your AI assistant to your own Fiest account, the one you use in
 the Fiest app. It includes Fiest's remote MCP server,
-`https://app-mcp.fiest.io/mcp`, the `fiest-app-mcp` skill for finding
+`https://app-mcp.fiest.io/mcp`, the `fiest` skill for finding
 restaurants and booking tables, and a Cursor rule that never invents a table or
 an allergen-free dish.
 

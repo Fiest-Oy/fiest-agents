@@ -1,12 +1,12 @@
 ---
-name: fiest-mcp
+name: fiest-business
 description: Use a connected Fiest MCP account to answer restaurant questions, generate reports and charts, inspect orders and stock, read Fiest Rewards (loyalty) figures and cards, and make reviewed menu, menu schedule, item offer, Rewards card, surplus offer, customer display, floor plan from photos, customer invoice, task, opening-hours, payment-allocation, inventory, or document changes when the connection permits them.
 metadata:
   author: Fiest Oy
-  version: "0.7.3"
+  version: "0.7.4"
 ---
 
-# Fiest MCP
+# Fiest Business
 
 Help the user work with the restaurant or Management portfolio authorized by
 an existing Fiest MCP connection. Use the client's actual Fiest tool prefix.

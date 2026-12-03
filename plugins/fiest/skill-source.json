@@ -1,10 +1,10 @@
 {
-  "source": "fiest-services skills/fiest-app-mcp",
-  "notice": "skills/fiest-app-mcp is copied from fiest-services. Edit it there and run bun run mcp:skill:sync -- --agents-root <this checkout>.",
-  "skill": "fiest-app-mcp",
-  "version": "0.3.1",
-  "fingerprint": "9e62ed478ef1508da72aa8c5876686bb5c5e8783ab99eeef76cea96cfe172972",
+  "source": "fiest-services skills/fiest",
+  "notice": "skills/fiest is copied from fiest-services. Edit it there and run bun run mcp:skill:sync -- --agents-root <this checkout>.",
+  "skill": "fiest",
+  "version": "0.3.2",
+  "fingerprint": "ee6c453fc7731413eea2f16f35550c69608aa367f458c3c804b65fbde89e350b",
   "files": {
-    "SKILL.md": "8640a679e1699cf7cdb35ff02f6d76290c2b0eb0ce76d7627b30df6b9fdff04d"
+    "SKILL.md": "f6cd0e8c23fac72daa5e5feb3c4f49e6e6dec5c7ac7b16926ac37029fb2c7eac"
   }
 }

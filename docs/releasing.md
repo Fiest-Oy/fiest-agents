@@ -96,6 +96,16 @@ changes, item offers beyond single-item discounts, shifts and catalog cleanup,
 and asks for the two Rewards permissions. Upload a new Business version through
 OpenAI's version-update flow, in the existing plugin; source changes alone do not
 update a listing, and its package name and MCP server key stay `fiest`.
+Fiest `0.3.4` (3 December 2026): Claude's directory blocked `fiest` as a name
+too close to another listed plugin, so the plugin installs as `fiest-app`, the
+name its OpenAI package already had (`fiest-app@fiest-agents`). Its folder stays
+`plugins/fiest`, because Claude's submission is locked to it, and its skill
+stays `fiest`. `PLUGIN_NAMES` in the validator maps folder to name.
+Fiest Business `0.5.4`, the same day: Claude's directory blocked 0.5.3 for
+"images or fonts that the automated review can't check", naming the icon. It
+was a rounded square with transparent corners (RGBA); Fiest's opaque RGB icon
+passed. The icon is now the same mark on a full #181818 square, RGB, without
+metadata.
 
 Fiest `0.3.1` uses skill `0.3.1` (2 December 2026): OpenAI listing fixes from
 the portal (subtitle "Restaurants, tables, rewards", light brand colour #E8A33A

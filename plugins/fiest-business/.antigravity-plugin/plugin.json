@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "fiest-business",
   "displayName": "Fiest Business",
-  "version": "0.5.3",
+  "version": "0.5.4",
   "description": "Review sales, refunds, orders and stock in your Fiest restaurant, and prepare menu, task, campaign and invoice changes for your approval.",
   "author": {
     "name": "Fiest Oy",

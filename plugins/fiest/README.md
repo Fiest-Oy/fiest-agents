@@ -26,7 +26,7 @@ account is told it is not in the beta, and signing in again does not change that
 
 ```text
 /plugin marketplace add Fiest-Oy/fiest-agents
-/plugin install fiest@fiest-agents
+/plugin install fiest-app@fiest-agents
 ```
 
 To try a checkout instead, run `claude --plugin-dir ./plugins/fiest` from the
@@ -37,7 +37,7 @@ a team marketplace. The plugin reads `mcp.json` and
 `rules/no-invented-bookings.md`.
 
 **Codex:** `codex plugin marketplace add Fiest-Oy/fiest-agents`, then
-`codex plugin add fiest@fiest-agents`.
+`codex plugin add fiest-app@fiest-agents`.
 
 **Antigravity (Gemini):** build the package from a checkout
 (`python3 scripts/fiest_agents.py package-antigravity --output dist/agy`), unzip

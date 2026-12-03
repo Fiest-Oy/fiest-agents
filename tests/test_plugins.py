@@ -300,9 +300,10 @@ class PackageOpenAI(unittest.TestCase):
             market = json.loads((Path(directory) / "out/marketplace.json").read_text())
             self.assertEqual(market["name"], "fiest-agents")
             by_name = {entry["name"]: entry for entry in market["plugins"]}
-            self.assertEqual(sorted(by_name), ["fiest", "fiest-business"])
+            # Listed under the plugin's name; the archive keeps its folder's.
+            self.assertEqual(sorted(by_name), ["fiest-app", "fiest-business"])
             for archive in built:
-                entry = by_name[archive.name.split("-antigravity-")[0]]
+                entry = by_name[fa.PLUGIN_NAMES[archive.name.split("-antigravity-")[0]]]
                 self.assertEqual(entry["source"]["type"], "archive")
                 self.assertEqual(entry["source"]["url"], f"{base}/{archive.name}")
                 self.assertEqual(entry["source"]["sha256"], fa.hashlib.sha256(archive.read_bytes()).hexdigest())

@@ -15,10 +15,9 @@ for that in the Fiest app or on order.fiest.io.
 
 Restaurant teams use the other plugin, [Fiest Business](../fiest-business/README.md).
 
-## Private beta
+## Who can connect
 
-Fiest is in private beta: only accounts on the beta list can connect. Any other
-account is told it is not in the beta, and signing in again does not change that.
+Anyone with a Fiest account can connect: the account you use in the Fiest app.
 
 ## Install
 

@@ -145,7 +145,9 @@ does not remove GitHub's hosted records.
 
 Build and validate from the exact final commit. Record its file inventory and
 checksums, and verify that no private instruction files are tracked. Repeat the
-checks if the candidate changes. Keep the repository private through this review.
+checks if the candidate changes. The repository is public since 3 December 2026:
+Claude's directory scans a private repository but offers Submit latest version
+only once it is public.
 
 ## Submit the Claude plugin privately
 

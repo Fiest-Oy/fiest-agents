@@ -2,8 +2,8 @@
 
 Fiest Business connects your AI assistant to the Fiest restaurant or
 organization you choose. It includes Fiest's remote MCP server,
-`https://mcp.fiest.io/mcp`, the `fiest-mcp` skill for reports and restaurant
-workflows, and a Cursor rule that keeps changes to what you approved.
+`https://mcp.fiest.io/mcp`, the `fiest-business` skill for reports and
+restaurant workflows, and a Cursor rule that keeps changes to what you approved.
 
 Use it to review sales, orders, refunds, receipts, stock and opening hours. When
 your connection allows changes, it can help with menus, schedules, tasks,

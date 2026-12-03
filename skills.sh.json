@@ -1,0 +1,16 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Fiest Business",
+      "description": "For restaurant owners, managers and staff: sales, orders, stock and menus, with changes you approve.",
+      "skills": ["fiest-business"]
+    },
+    {
+      "title": "Fiest",
+      "description": "For people who eat at Fiest restaurants: menus, allergens, table bookings and rewards.",
+      "skills": ["fiest"]
+    }
+  ]
+}

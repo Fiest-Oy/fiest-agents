@@ -1,9 +1,9 @@
 ---
-name: fiest-app-mcp
+name: fiest
 description: Use a connected Fiest account to find restaurants that use Fiest, read their menus, allergens, opening hours and rewards, find and book a table, list or cancel the person's own bookings, add a phone number to their account, read their own stamps and rewards, and suggest places from their taste profile. Use before searching restaurants or tables, booking or cancelling, or recommending a restaurant or dish with Fiest.
 metadata:
   author: Fiest Oy
-  version: "0.3.1"
+  version: "0.3.2"
 ---
 
 # Fiest
@@ -11,8 +11,8 @@ metadata:
 Help a person who eats at Fiest restaurants through their own Fiest account,
 the one they use in the Fiest app. Use the client's actual Fiest tool prefix.
 This skill gives workflow instructions; it installs no connector and grants
-no permission. The server is separate from Fiest Business (`fiest-mcp`), which
-is for restaurant staff.
+no permission. The server is separate from Fiest Business (`fiest-business`),
+which is for restaurant staff.
 
 ## Connect
 

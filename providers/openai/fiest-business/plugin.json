@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "fiest",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "Connect your Fiest restaurant to review sales, orders, refunds, inventory and menus, and make approved menu changes.",
   "author": {
     "name": "Fiest Oy",
@@ -21,7 +21,7 @@
       "interface": {
         "displayName": "Fiest Business",
         "shortDescription": "Run your restaurant with Fiest",
-        "longDescription": "For restaurant owners, managers and staff. Connect your Fiest account to explore sales, accounting summaries, orders, refund history, inventory, menus and opening hours.\n\nIncludes the fiest-mcp skill for reports and reviewed restaurant workflows, including menus, schedules, campaigns, surplus, tasks, inventory imports, documents and customer invoicing when enabled. Access follows your current Fiest permissions and the workflows enabled for your connection. Changes require the approval mechanism shown by Fiest; campaign and surplus proposals require confirmation on the Fiest review page.",
+        "longDescription": "For restaurant owners, managers and staff. Connect your Fiest account to explore sales, accounting summaries, orders, refund history, inventory, menus and opening hours.\n\nIncludes the fiest-business skill for reports and reviewed restaurant workflows, including menus, schedules, campaigns, surplus, tasks, inventory imports, documents and customer invoicing when enabled. Access follows your current Fiest permissions and the workflows enabled for your connection. Changes require the approval mechanism shown by Fiest; campaign and surplus proposals require confirmation on the Fiest review page.",
         "developerName": "Fiest Oy",
         "category": "Business & Operations",
         "capabilities": [
@@ -103,7 +103,7 @@
         "demo_recording_url": "https://drive.google.com/file/d/1jTGrPJpYxNyrHSoiKLY2w6TS52nMPMEp/view"
       },
       "publication": {
-        "release_notes": "Version 0.5.1 packages fiest-mcp 0.7.3, whose two example source files are Markdown with the same rows instead of CSV. Version 0.5.0 packaged fiest-mcp 0.7.2. It added floor plans from photos of a dining room: previews in the chat, then a proposal the person accepts or rejects in Fiest, so no existing floor changes. It requests the fiest.floorplan.propose permission. The server now marks the tools that overwrite or send something destructive: adding a payment-screen item, setting the welcome message and issuing a customer invoice. The production endpoint, artwork and review scenarios are preserved. The package does not enable server features or grant permissions."
+        "release_notes": "Version 0.5.2 renames the bundled skill from fiest-mcp to fiest-business, the plugin's own name, with unchanged guidance (skill 0.7.4). Version 0.5.1 packages fiest-mcp 0.7.3, whose two example source files are Markdown with the same rows instead of CSV. Version 0.5.0 packaged fiest-mcp 0.7.2. It added floor plans from photos of a dining room: previews in the chat, then a proposal the person accepts or rejects in Fiest, so no existing floor changes. It requests the fiest.floorplan.propose permission. The server now marks the tools that overwrite or send something destructive: adding a payment-screen item, setting the welcome message and issuing a customer invoice. The production endpoint, artwork and review scenarios are preserved. The package does not enable server features or grant permissions."
       }
     }
   },

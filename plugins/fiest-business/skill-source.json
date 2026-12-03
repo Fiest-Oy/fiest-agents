@@ -1,0 +1,25 @@
+{
+  "source": "fiest-services skills/fiest-mcp",
+  "notice": "skills/fiest-mcp is copied from fiest-services. Edit it there and run bun run mcp:skill:sync -- --agents-root <this checkout>.",
+  "skill": "fiest-mcp",
+  "version": "0.7.3",
+  "fingerprint": "a7600d43f9531d7ec4f77cd7b6838765a2ddb00ca3cdc299bd46640857bc296f",
+  "files": {
+    "SKILL.md": "6b0c12cd56ee2b7f8e92ee41137e197db2ac717f40736c2d8ec17e458bf15b89",
+    "examples/purchase-source.md": "63b9228d0869ac0ef0a8d8e47e3ddb7bcffb52f3eca66fca169889a1de75cc21",
+    "examples/purchase.json": "d5196f077048d15d43aae862a2e9920fa0889407dc7858641a001b2658defcae",
+    "examples/stock-setup.json": "98fd047e27ef867608249b54cc7925a23da912372125a9ccd4e5b19002449410",
+    "examples/stock-source.md": "ba995ce613412e6b0a7145aa0717e988e1189f7b245f756b593f0b45cb343dcb",
+    "references/campaigns.md": "bf0e12a5e36fc3c2460846762424ded4fca07b7c63b4acaab94e4109ef708961",
+    "references/catalog-cleanup.md": "b291a5d5120a95f75393feaaaa953765b7565dcd0720ab5cb058ba68fa9cc4b0",
+    "references/customer-display.md": "5d14b93a4fc9c25ca908fe8382b30ac8bfc672d7fee9a456217267749017cbe3",
+    "references/customer-invoicing.md": "1e7a4291873f824864739156fd5606d01a4a2a3fef0e575635bd2fa9e433af77",
+    "references/document-files.md": "f56fac68ce051c55911ded0bccd33aa93b0d512f9af360f36d8be868782ebe64",
+    "references/floor-plan-photos.md": "e808d1a54207d458da57b2b9220eb7fd42425b9d0c8a03e9bb50ec2199868bde",
+    "references/import-workflow.md": "4b38590a32e334a2db69c2c85a856633f0cc9350d219a5cd6a1e0cf33c552240",
+    "references/report-recipes.md": "66bbb1bbd6391c55b21af4ef3669ef26895a14729d5c4963bf5f52addc5bf6fd",
+    "references/reviewed-changes.md": "a179f191ddd3792fd1c13c7f2cd6deea2a9b88ef9eca6a9a4d17d314079a1c24",
+    "references/rewards.md": "27fcc18dcf2a1b755841cb45b3a3db14f13899d11b91ed828ef310e77fe49f4c",
+    "references/surplus.md": "4a06ec265c853c192c8dc6de27357dc772343cd59995eb98fc39b9974fbd284d"
+  }
+}

@@ -1,0 +1,26 @@
+name: Validate agent resources
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate both plugins and the marketplaces
+        run: python3 scripts/fiest_agents.py validate
+      - name: Test the validation boundaries and packaging
+        run: python3 -m unittest discover -s tests -p 'test_*.py'
+      - name: Build the OpenAI packages
+        run: python3 scripts/fiest_agents.py package-openai --output "${RUNNER_TEMP}/fiest-agents-openai"
+      - name: Build the Antigravity packages
+        run: python3 scripts/fiest_agents.py package-antigravity --output "${RUNNER_TEMP}/fiest-agents-antigravity"

@@ -1,0 +1,21 @@
+{
+  "name": "fiest",
+  "displayName": "Fiest",
+  "version": "0.3.1",
+  "description": "Find restaurants that use Fiest, check their menus and allergens, book or cancel a table, and see your own stamps and rewards with your Fiest account.",
+  "author": {
+    "name": "Fiest Oy",
+    "email": "info@fiest.io"
+  },
+  "homepage": "https://fiest.io",
+  "repository": "https://github.com/Fiest-Oy/fiest-agents",
+  "license": "MIT",
+  "keywords": [
+    "restaurants",
+    "menus",
+    "allergens",
+    "table booking",
+    "rewards"
+  ],
+  "logo": "assets/fiest.png"
+}

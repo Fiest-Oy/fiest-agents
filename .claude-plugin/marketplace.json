@@ -1,0 +1,23 @@
+{
+  "name": "fiest-agents",
+  "owner": {
+    "name": "Fiest Oy",
+    "email": "info@fiest.io"
+  },
+  "metadata": {
+    "description": "Fiest's MCP plugins: Fiest Business for restaurant teams, and Fiest for people who eat at Fiest restaurants.",
+    "version": "0.4.0"
+  },
+  "plugins": [
+    {
+      "name": "fiest-business",
+      "source": "./plugins/fiest-business",
+      "description": "Review sales, refunds, orders and stock in your Fiest restaurant, and prepare menu, task, campaign and invoice changes for your approval."
+    },
+    {
+      "name": "fiest",
+      "source": "./plugins/fiest",
+      "description": "Find restaurants that use Fiest, check their menus and allergens, book or cancel a table, and see your own stamps and rewards with your Fiest account."
+    }
+  ]
+}

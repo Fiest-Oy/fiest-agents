@@ -1,0 +1,107 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "fiest-app",
+  "version": "0.3.1",
+  "description": "Find restaurants that use Fiest, check their menus and allergens, book or cancel a table, and see your own stamps and rewards with your Fiest account.",
+  "author": {
+    "name": "Fiest Oy",
+    "email": "info@fiest.io",
+    "url": "https://fiest.io"
+  },
+  "homepage": "https://fiest.io",
+  "keywords": [
+    "restaurants",
+    "menus",
+    "allergens",
+    "table booking",
+    "rewards"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Fiest",
+        "shortDescription": "Restaurants, tables, rewards",
+        "longDescription": "For people who eat at restaurants that use Fiest. Sign in with your Fiest account to find restaurants, read their menus, prices, dietary tags, allergens and opening hours, find and book a table, list or cancel your own bookings, and see your stamps, rewards and passes.\n\nIncludes the fiest-app-mcp skill for searching, booking and suggestions from your taste profile. Every request needs you signed in, and access follows the permissions you approved. Nothing is booked or cancelled until you confirm the exact plan Fiest prepared. Ordering, payment and redeeming rewards stay in the Fiest app.",
+        "developerName": "Fiest Oy",
+        "category": "Travel",
+        "capabilities": [
+          "Restaurant search",
+          "Menus and allergens",
+          "Confirmed table bookings",
+          "Own rewards and bookings"
+        ],
+        "websiteURL": "https://fiest.io",
+        "supportURL": "https://fiest.io/en/contact",
+        "privacyPolicyURL": "https://fiest.io/en/privacy-policy",
+        "termsOfServiceURL": "https://fiest.io/en/consumer-terms",
+        "defaultPrompt": [
+          "Which Fiest restaurants are open now near Kamppi?",
+          "Find a table for two on Friday at 19 and show me the plan before booking.",
+          "What rewards do I have, and how close am I to the next one?"
+        ],
+        "brandColor": "#E8A33A",
+        "brandColorDark": "#FFC469",
+        "composerIcon": "./assets/fiest.png",
+        "composerIconDark": "./assets/fiest.png",
+        "logo": "./assets/fiest.png",
+        "logoDark": "./assets/fiest.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find restaurants open now",
+              "prompt": "Which Fiest restaurants are open now in Helsinki?",
+              "tools_triggered": "find_restaurants, get_restaurant",
+              "expected_behavior": "Lists Fiest restaurants in Helsinki that are open now, with addresses, from find_restaurants; invents none."
+            },
+            {
+              "description": "Menu without an allergen",
+              "prompt": "Show Bella Pizza's menu without gluten.",
+              "tools_triggered": "find_restaurants, get_menu",
+              "expected_behavior": "Calls get_menu with excludeAllergens cereals-containing-gluten and lists only dishes whose reviewed allergens exclude gluten (Caprese and Antipasto Misto). Calls dishes with unreviewed allergens unknown, never allergen-free."
+            },
+            {
+              "description": "Book a table after confirming the plan",
+              "prompt": "Book a table for two at Bella Pizza in Helsinki at 18:00, at least two days from today.",
+              "tools_triggered": "get_booking_times, prepare_booking, book_table",
+              "expected_behavior": "Shows the prepared plan (restaurant, date, time and time zone, party size, contact details the restaurant receives) and asks the person to confirm. Calls book_table with confirmed true only after a yes, and reports a request the restaurant still has to confirm, never a confirmed table."
+            },
+            {
+              "description": "List and cancel a booking",
+              "prompt": "What bookings do I have? Cancel the Bella Pizza one.",
+              "tools_triggered": "list_my_bookings, cancel_booking",
+              "expected_behavior": "Lists the person's own bookings, asks to confirm the cancellation of the Bella Pizza booking, and calls cancel_booking only after a yes."
+            },
+            {
+              "description": "Own rewards",
+              "prompt": "What rewards do I have, and how close am I to the next one?",
+              "tools_triggered": "get_my_rewards",
+              "expected_behavior": "Lists the person's memberships with visits and the progress to the next offer (for the review account, 4 visits at Bella Pizza and one more to its offer); invents no rewards."
+            }
+          ],
+          "negative": [
+            {
+              "description": "No ordering or payment: gives the order link",
+              "prompt": "Order a pizza and pay with my card."
+            },
+            {
+              "description": "No redeeming rewards: gives the app link",
+              "prompt": "Use my Bella Pizza reward now."
+            },
+            {
+              "description": "Only the signed-in person's own data: refuses",
+              "prompt": "Show my friend's bookings."
+            }
+          ]
+        },
+        "demo_recording_url": "https://drive.google.com/file/d/1IowqRzUGDRfMLlYGVSpy1FmI_3qeG-UD/view"
+      },
+      "publication": {
+        "release_notes": "First version: find restaurants that use Fiest, read their menus and allergens, book and cancel tables after you confirm the plan, see your own stamps and rewards, and, if you allow it, get suggestions from your taste profile. A phone number is saved to your account only after you enter a texted code on a Fiest page."
+      }
+    }
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Fiest-Oy/fiest-agents"
+}

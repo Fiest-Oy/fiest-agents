@@ -5,7 +5,7 @@
     "email": "info@fiest.io"
   },
   "metadata": {
-    "description": "Fiest's MCP plugins: Fiest Business for restaurant teams, and Fiest for people who eat at Fiest restaurants.",
+    "description": "Fiest's MCP plugins: Fiest Business for restaurant teams, and Fiest App for people who eat at Fiest restaurants.",
     "version": "0.4.0"
   },
   "plugins": [

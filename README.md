@@ -8,7 +8,7 @@ a rule, manifests for Claude, Cursor, OpenAI and Antigravity, and its artwork.
 | Plugin | For | MCP server | Skill |
 | --- | --- | --- | --- |
 | [Fiest Business](plugins/fiest-business/README.md) (`fiest-business`) | Restaurant owners, managers and staff | `https://mcp.fiest.io/mcp` | `fiest-business` 0.7.5 |
-| [Fiest](plugins/fiest/README.md) (`fiest-app`) | People who eat at Fiest restaurants | `https://app-mcp.fiest.io/mcp` | `fiest` 0.3.3 |
+| [Fiest App](plugins/fiest/README.md) (`fiest-app`) | People who eat at Fiest restaurants | `https://app-mcp.fiest.io/mcp` | `fiest` 0.3.3 |
 
 Fiest hosts both MCP servers, using Streamable HTTP and OAuth. You sign in with
 your Fiest account, and Fiest checks your permissions on every request.

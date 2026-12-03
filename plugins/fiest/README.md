@@ -1,4 +1,4 @@
-# Fiest
+# Fiest App
 
 Fiest connects your AI assistant to your own Fiest account, the one you use in
 the Fiest app. It includes Fiest's remote MCP server,

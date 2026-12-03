@@ -59,10 +59,10 @@ your email or phone. Then try:
 
 Every request needs you signed in, and Fiest checks the permissions you approved
 each time. Installing the plugin grants no access. Keep passwords and sign-in
-codes in the browser or the Fiest app, never in chat. The one code you type in
-a chat is the one Fiest texts when you ask your assistant to add your phone
-number; it becomes your account's phone, which restaurants receive with your
-bookings and orders, and never a way to sign in.
+codes in the browser or the Fiest app, never in chat. If you ask your assistant
+to add your phone number, open the verification link and enter the texted code
+on Fiest's page. Once verified, that number is saved to your account and shared
+with restaurants when you book or order.
 You can see and disconnect your connected assistants in the Fiest app under
 Account → AI assistants.
 

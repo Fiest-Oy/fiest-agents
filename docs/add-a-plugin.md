@@ -26,4 +26,4 @@
 4. Write the skill in Fiest Services (`skills/<skill>`), register it there in
    `scripts/mcp-skill-source.ts` and the sync's target table, and copy it here
    with `bun run mcp:skill:sync -- --agents-root <this checkout>`.
-5. Run `python3 scripts/fiest_agents.py validate` and the tests.
+5. Run `python3 scripts/fiest_agents.py prepare-directory` after the sync, then run the tests.

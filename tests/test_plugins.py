@@ -168,6 +168,20 @@ class Hardening(unittest.TestCase):
                     message,
                 )
 
+    def test_directory_preparation_preserves_the_skill_records(self) -> None:
+        with Copy() as root:
+            records = list((root / "plugins").glob("*/skill-source.json"))
+            before = {p: p.read_bytes() for p in records}
+            self.assertEqual(len(records), 2)
+            for record in records:
+                edit_json(record, lambda data: data.update(notice="Use bun run mcp:skill:sync here."))
+            with self.assertRaisesRegex(fa.Invalid, "prepare-directory"):
+                fa.validate()
+            fa.prepare_directory()
+            fa.prepare_directory()
+            self.assertEqual({p: p.read_bytes() for p in records}, before)
+            fa.validate()
+
     def test_setup_commands_stay_outside_submitted_folders(self) -> None:
         for command in ["/plugin install example", "codex plugin add example", "npx skills add example"]:
             with self.subTest(command=command):

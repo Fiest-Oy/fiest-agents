@@ -5,6 +5,7 @@ Each plugin under plugins/ is one self-contained folder: what Claude Code,
 Cursor and Codex install as it is, and what the OpenAI and Antigravity
 packages are built from. The two marketplace files at the root list them.
 
+    python3 scripts/fiest_agents.py prepare-directory
     python3 scripts/fiest_agents.py validate
     python3 scripts/fiest_agents.py package-openai --output dist/review
     python3 scripts/fiest_agents.py package-antigravity --output dist/agy \
@@ -297,6 +298,8 @@ def validate_plugin(name: str) -> dict:
     # The skill is edited in fiest-services and copied here by its sync; the
     # manifest records what was copied, so a hand edit here is caught.
     source = load_json(root / "skill-source.json")
+    if "notice" in source:
+        raise Invalid(f"plugins/{name}/skill-source.json: run prepare-directory after syncing skills")
     hashes, fingerprint = skill_fingerprint(skills_dir / skill)
     if source.get("skill") != skill or source.get("version") != skill_version.group(1):
         raise Invalid(f"plugins/{name}/skill-source.json names {source.get('skill')} {source.get('version')}, not {skill} {skill_version.group(1)}")
@@ -307,6 +310,18 @@ def validate_plugin(name: str) -> dict:
         if not (root / required).is_file():
             raise Invalid(f"plugins/{name}/{required} is missing")
     return {"name": name, "version": version, "skill": skill, "skillVersion": skill_version.group(1)}
+
+
+def prepare_directory() -> None:
+    """Drop the maintainer-only notice written by the Services skill sync."""
+    for folder in PLUGIN_NAMES:
+        path = ROOT / "plugins" / folder / "skill-source.json"
+        if any(p.is_symlink() for p in (path, path.parent, path.parent.parent)):
+            raise Invalid(f"symlinks are not allowed: {path}")
+        source = load_json(path)
+        if "notice" in source:
+            del source["notice"]
+            path.write_text(json.dumps(source, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def validate() -> list[dict]:
@@ -436,6 +451,7 @@ def package_antigravity(output: Path, base_url: str | None = None) -> list[Path]
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("prepare-directory", help="remove internal sync notices and validate the submission")
     commands.add_parser("validate", help="check both plugins and the marketplaces")
     package = commands.add_parser("package-openai", help="build the OpenAI ZIPs")
     package.add_argument("--output", required=True, type=Path)
@@ -444,7 +460,9 @@ def main(argv: list[str] | None = None) -> int:
     agy.add_argument("--base-url", help="where the ZIPs will be published, such as a GitHub release's download URL")
     args = parser.parse_args(argv)
     try:
-        if args.command == "validate":
+        if args.command == "prepare-directory":
+            prepare_directory()
+        if args.command in ("validate", "prepare-directory"):
             for plugin in validate():
                 print(f"ok  {plugin['name']} {plugin['version']} (skill {plugin['skill']} {plugin['skillVersion']})")
         elif args.command == "package-openai":

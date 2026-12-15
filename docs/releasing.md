@@ -42,6 +42,17 @@ The build and CI perform no uploads, deployments or publication.
    beta acceptance and production release checks; a README edit does not need
    another production write test.
 
+Fiest `0.3.8` and Fiest Business `0.5.6` supply the three OAuth endpoints
+and dynamic registration mode in each OpenAI ZIP as required by the
+[submission guide](https://developers.openai.com/plugins/deploy/submission).
+Keep setup commands in the repository README. Claude's hosted policy check
+flagged commands in 0.5.5 and reported a download-and-run warning on the
+Business PNG. The new PNG is a lossless export with identical RGB pixels.
+The consumer README now directs all phone verification codes to Fiest's page.
+The server keys, resource URLs and scopes are unchanged. Use each existing
+listing for its next version after any active review finishes. Keep reviewer
+credentials in the portal.
+
 Fiest `0.3.7` (15 December 2026) installs as `dine-with-fiest` in the
 Claude marketplace. Claude flagged `fiest-app` as similar to another plugin.
 The display name remains Fiest. The folder, skill, MCP URL, scopes and other

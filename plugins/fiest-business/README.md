@@ -13,32 +13,7 @@ floor plan starts from photos or a video of your dining room.
 
 People who eat at Fiest restaurants use the other plugin, [Fiest](../fiest/README.md).
 
-## Install
-
-**Claude Code:** add this repository as a marketplace, then install the plugin:
-
-```text
-/plugin marketplace add Fiest-Oy/fiest-agents
-/plugin install fiest-business@fiest-agents
-```
-
-To try a checkout instead, run `claude --plugin-dir ./plugins/fiest-business`
-from the repository root.
-
-**Cursor:** install Fiest Business from the Cursor marketplace, or add this
-repository as a team marketplace. The plugin reads `mcp.json` and
-`rules/approved-changes-only.md`.
-
-**Codex:** `codex plugin marketplace add Fiest-Oy/fiest-agents`, then
-`codex plugin add fiest-business@fiest-agents`.
-
-**Antigravity (Gemini):** build the package from a checkout
-(`python3 scripts/fiest_agents.py package-antigravity --output dist/agy`), unzip
-`fiest-business-antigravity-*.zip` and run `agy plugin install` on that folder, then sign
-in under `/plugin`. It reads `.antigravity-plugin/plugin.json`, `mcp_config.json`
-and `rules/approved-changes-only.md`.
-
-**ChatGPT:** open [Fiest Business in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ac08d98f5f88191ade487a6338da8a8).
+## Connecting your account
 
 You need an existing Fiest account. Complete sign-in on Fiest's browser page,
 choose a restaurant or organization you can access, and review the requested
@@ -51,8 +26,7 @@ permissions. Then try:
 ## Access, files and changes
 
 Fiest checks your role, consent and enabled features on every request.
-Installing the plugin grants no extra access. Keep passwords, tokens and
-verification codes in the browser.
+Keep passwords, tokens and verification codes in the browser.
 
 The plugin contains instructions and configuration, with no local executable
 code. Your assistant calls the hosted Fiest MCP server. Results can include

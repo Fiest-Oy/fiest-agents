@@ -24,6 +24,9 @@ Installing a plugin grants no access and enables no feature.
 /plugin install dine-with-fiest@fiest-agents
 ```
 
+For a local Claude Code checkout, use `claude --plugin-dir ./plugins/fiest` or
+`claude --plugin-dir ./plugins/fiest-business`.
+
 **Cursor:** install either plugin from the Cursor marketplace, or add this
 repository as a team marketplace (`.cursor-plugin/marketplace.json`).
 
@@ -32,6 +35,7 @@ repository as a team marketplace (`.cursor-plugin/marketplace.json`).
 ```sh
 codex plugin marketplace add Fiest-Oy/fiest-agents
 codex plugin add fiest-business@fiest-agents
+codex plugin add dine-with-fiest@fiest-agents
 ```
 
 **Antigravity (Gemini):** from a checkout, build the package and install its

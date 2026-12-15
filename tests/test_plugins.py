@@ -143,6 +143,49 @@ class Hardening(unittest.TestCase):
             "keep servers in the MCP files",
         )
 
+    def test_public_oauth_requires_the_right_issuer_and_dynamic_registration(self) -> None:
+        for folder, server in (("fiest", "fiest-app"), ("fiest-business", "fiest")):
+            for field in ("authorizationUrl", "tokenUrl", "registrationUrl", "client"):
+                with self.subTest(folder=folder, field=field):
+                    def remove_field(root):
+                        edit_json(root / "providers/openai" / folder / "mcp.json",
+                                  lambda d: d["mcpServers"][server]["extensions"]["com.openai"]["auth"].pop(field))
+                    self.assertRefused(remove_field, field + " must match")
+
+    def test_swapped_issuer_and_credential_fields_are_refused(self) -> None:
+        for change, message in [
+            ({"tokenUrl": "https://auth.fiest.io/api/auth/oauth2/token"}, "tokenUrl must match"),
+            ({"client": {"mode": "provided"}}, "client must match"),
+            ({"client": {"mode": "dcr", "clientSecret": "test"}}, "client must match"),
+            ({"clientSecret": "test"}, "unexpected OAuth fields"),
+        ]:
+            with self.subTest(message=message):
+                self.assertRefused(
+                    lambda root: edit_json(
+                        root / "providers/openai/fiest/mcp.json",
+                        lambda d: d["mcpServers"]["fiest-app"]["extensions"]["com.openai"]["auth"].update(change),
+                    ),
+                    message,
+                )
+
+    def test_setup_commands_stay_outside_submitted_folders(self) -> None:
+        for command in ["/plugin install example", "codex plugin add example", "npx skills add example"]:
+            with self.subTest(command=command):
+                self.assertRefused(
+                    lambda root: (root / "plugins/fiest/README.md").write_text("# Example\n\n" + command),
+                    "keep installation commands",
+                )
+
+    def test_claude_directory_links_survive_cli_warnings(self) -> None:
+        for folder in ("fiest", "fiest-business"):
+            for field in ("privacyPolicyUrl", "supportUrl", "termsOfServiceUrl"):
+                with self.subTest(folder=folder, field=field):
+                    self.assertRefused(
+                        lambda root: edit_json(root / "plugins" / folder / ".claude-plugin/plugin.json",
+                                               lambda d: d.pop(field)),
+                        field + " must match",
+                    )
+
     def test_changed_openai_base_scopes_are_refused(self) -> None:
         self.assertRefused(
             lambda root: edit_json(

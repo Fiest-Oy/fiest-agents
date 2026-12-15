@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "fiest",
-  "version": "0.5.4",
+  "version": "0.5.5",
   "description": "Connect your Fiest restaurant to review sales, orders, refunds, inventory and menus, and make approved menu changes.",
   "author": {
     "name": "Fiest Oy",

@@ -42,7 +42,8 @@ permission. Fiest's OAuth and its checks on every request stay authoritative.
 
 `scripts/fiest_agents.py validate` checks both marketplaces, installed names,
 display names, versions, MCP endpoints and the artwork paths for both ZIPs.
-The consumer plugin installs as `fiest-app` and displays as Fiest. The
+Claude and clients reading its marketplace install Fiest as `dine-with-fiest`.
+Cursor, Antigravity and the OpenAI ZIP keep `fiest-app`. The
 restaurant plugin installs as `fiest-business` and displays as Fiest Business.
 The validator checks the skill against `skill-source.json` byte for byte and
 checks the shared Markdown rules for Cursor and Antigravity.

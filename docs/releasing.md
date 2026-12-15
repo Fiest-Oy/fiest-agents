@@ -42,6 +42,11 @@ The build and CI perform no uploads, deployments or publication.
    beta acceptance and production release checks; a README edit does not need
    another production write test.
 
+Fiest `0.3.7` (15 December 2026) installs as `dine-with-fiest` in the
+Claude marketplace. Claude flagged `fiest-app` as similar to another plugin.
+The display name remains Fiest. The folder, skill, MCP URL, scopes and other
+providers' package names stay the same.
+
 Fiest Business `0.5.5` and Fiest `0.3.6` (15 December 2026) keep one icon
 per plugin. Claude discovers it by path. Its directory refused Business
 `0.5.4` after finding the same image twice. The OpenAI and Antigravity ZIPs
@@ -49,7 +54,7 @@ still include the original artwork at their existing paths. The consumer
 display name is Fiest and its install name stays `fiest-app`. After the
 public release, check the directory scan for Business. For the consumer
 plugin, check the original submission name before resubmitting. A draft
-locked to `fiest` needs withdrawal and a fresh submission as `fiest-app`
+locked to `fiest` needs withdrawal and a fresh submission under the current Claude install name
 with the owner's approval. The connector has its own review.
 
 Fiest Business `0.5.0` uses skill `0.7.2` (2 December 2026): floor plans

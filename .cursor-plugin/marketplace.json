@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Fiest's MCP plugins: Fiest Business for restaurant teams, and Fiest for people who eat at Fiest restaurants.",
-    "version": "0.4.1"
+    "version": "0.4.2"
   },
   "plugins": [
     {

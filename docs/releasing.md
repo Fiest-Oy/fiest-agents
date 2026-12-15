@@ -15,8 +15,8 @@ The build and CI perform no uploads, deployments or publication.
    metadata version), then run `bun run mcp:skill:sync -- --agents-root <this
    checkout>` there; it replaces the plugin's `skills/<skill>` folder and its
    `skill-source.json`. Edit everything else in the plugin folder here. For every
-   skill or manifest change, raise the plugin's version in its Claude, Cursor and
-   OpenAI manifests together.
+   skill or manifest change, raise the plugin's version in its Claude, Cursor,
+   Antigravity and OpenAI manifests together.
 3. Run these commands from the repository root:
 
    ```sh
@@ -41,6 +41,16 @@ The build and CI perform no uploads, deployments or publication.
    acceptance evidence for packaging-only changes. Server changes need their own
    beta acceptance and production release checks; a README edit does not need
    another production write test.
+
+Fiest Business `0.5.5` and Fiest `0.3.6` (15 December 2026) keep one icon
+per plugin. Claude discovers it by path. Its directory refused Business
+`0.5.4` after finding the same image twice. The OpenAI and Antigravity ZIPs
+still include the original artwork at their existing paths. The consumer
+display name is Fiest and its install name stays `fiest-app`. After the
+public release, check the directory scan for Business. For the consumer
+plugin, check the original submission name before resubmitting. A draft
+locked to `fiest` needs withdrawal and a fresh submission as `fiest-app`
+with the owner's approval. The connector has its own review.
 
 Fiest Business `0.5.0` uses skill `0.7.2` (2 December 2026): floor plans
 from photos of a dining room (previews in the chat, then a proposal the person

@@ -156,15 +156,15 @@ class Hardening(unittest.TestCase):
 
     def test_a_private_folder_name_is_refused(self) -> None:
         def mutate(root: Path) -> None:
-            (root / "plugins/fiest/assets/.env").mkdir()
-            (root / "plugins/fiest/assets/.env/notes.txt").write_text("x\n")
+            (root / "plugins/fiest/.env").mkdir()
+            (root / "plugins/fiest/.env/notes.txt").write_text("x\n")
 
         self.assertRefused(mutate, "must not be published")
 
     def test_the_antigravity_manifest_must_agree_with_claude(self) -> None:
         self.assertRefused(
             lambda root: edit_json(
-                root / "plugins/fiest/.antigravity-plugin/plugin.json",
+                root / "providers/antigravity/fiest/plugin.json",
                 lambda d: d.update(version="9.9.9"),
             ),
             "version differs from the Claude manifest",
@@ -226,18 +226,52 @@ class Hardening(unittest.TestCase):
             "Claude's plugin directory accepts only",
         )
 
-    def test_the_claude_icon_is_where_claude_reads_it(self) -> None:
+    def test_claude_requires_a_single_auto_discovered_icon(self) -> None:
+        self.assertRefused(
+            lambda root: (root / "plugins/fiest/.claude-plugin/icon.png").unlink(),
+            "missing or invalid .claude-plugin/icon.png",
+        )
+        self.assertRefused(
+            lambda root: shutil.copyfile(
+                root / "plugins/fiest-business/.claude-plugin/icon.png",
+                root / "plugins/fiest-business/duplicate.png",
+            ),
+            "only text files and the listing icon",
+        )
+
+    def test_references_to_the_icon_or_other_images_are_refused(self) -> None:
         self.assertRefused(
             lambda root: edit_json(
-                root / "plugins/fiest/.claude-plugin/plugin.json",
-                lambda d: d.update(icon="./assets/fiest.png"),
+                root / "plugins/fiest/.cursor-plugin/plugin.json",
+                lambda d: d.update(logo=".claude-plugin/icon.png"),
             ),
-            "the Claude icon must be ./.claude-plugin/icon.png",
+            "image reference",
+        )
+        self.assertRefused(
+            lambda root: (root / "plugins/fiest/README.md").write_text("See logo.JPG"),
+            "image reference",
+        )
+
+    def test_consumer_and_business_names_cannot_be_swapped(self) -> None:
+        def change(root: Path) -> None:
+            for provider in ("claude", "cursor"):
+                edit_json(root / f"plugins/fiest/.{provider}-plugin/plugin.json",
+                          lambda d: d.update(displayName="Fiest Business"))
+
+        self.assertRefused(change, "expected display name Fiest")
+
+    def test_antigravity_cannot_borrow_the_other_plugins_artwork(self) -> None:
+        self.assertRefused(
+            lambda root: edit_json(
+                root / "providers/antigravity/fiest/plugin.json",
+                lambda d: d.update(logo="assets/fiest-restaurants.png"),
+            ),
+            "must be assets/fiest.png",
         )
 
     def test_a_file_type_claude_refuses_is_refused(self) -> None:
         self.assertRefused(
-            lambda root: (root / "plugins/fiest-business/assets/logo.svg").write_text("<svg/>"),
+            lambda root: (root / "plugins/fiest-business/logo.svg").write_text("<svg/>"),
             "Claude's plugin directory accepts only",
         )
 
@@ -249,6 +283,19 @@ class Hardening(unittest.TestCase):
 
 
 class PackageOpenAI(unittest.TestCase):
+    def test_both_providers_package_the_matching_icon_at_the_declared_path(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            for provider, build in (("openai", fa.package_openai), ("antigravity", fa.package_antigravity)):
+                for archive in build(Path(directory) / provider):
+                    folder = archive.name.split(f"-{provider}-")[0]
+                    icon = REPO / "plugins" / folder / ".claude-plugin/icon.png"
+                    with zipfile.ZipFile(archive) as zipped:
+                        manifest = json.loads(zipped.read("plugin.json"))
+                        if provider == "openai":
+                            manifest = manifest["extensions"]["com.openai"]["interface"]
+                        self.assertEqual(zipped.read(manifest["logo"].removeprefix("./")), icon.read_bytes())
+                        self.assertEqual(sum(f.endswith(".png") for f in zipped.namelist()), 1)
+
     def test_packages_are_complete_and_reproducible(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             first = fa.package_openai(Path(directory) / "a")

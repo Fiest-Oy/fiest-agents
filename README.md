@@ -2,13 +2,13 @@
 
 AI assistant plugins from [Fiest Oy](https://fiest.io/), the Finnish company
 behind Fiest restaurant POS, online ordering, rewards and the Fiest app. Each
-plugin is one folder with everything a client installs: the MCP server, a skill,
-a rule, manifests for Claude, Cursor, OpenAI and Antigravity, and its artwork.
+plugin folder contains its MCP configuration, skill, rule, Claude and Cursor
+manifests and listing icon. The ZIP builds use separate provider manifests.
 
 | Plugin | For | MCP server | Skill |
 | --- | --- | --- | --- |
 | [Fiest Business](plugins/fiest-business/README.md) (`fiest-business`) | Restaurant owners, managers and staff | `https://mcp.fiest.io/mcp` | `fiest-business` 0.7.5 |
-| [Fiest App](plugins/fiest/README.md) (`fiest-app`) | People who eat at Fiest restaurants | `https://app-mcp.fiest.io/mcp` | `fiest` 0.3.3 |
+| [Fiest](plugins/fiest/README.md) (`fiest-app`) | People who eat at Fiest restaurants | `https://app-mcp.fiest.io/mcp` | `fiest` 0.3.3 |
 
 Fiest hosts both MCP servers, using Streamable HTTP and OAuth. You sign in with
 your Fiest account, and Fiest checks your permissions on every request.
@@ -75,8 +75,8 @@ in chat.
 
 | Path | What it is |
 | --- | --- |
-| `plugins/<name>/` | One complete plugin: `.claude-plugin/`, `.cursor-plugin/`, `.antigravity-plugin/`, `.mcp.json` (Claude), `mcp.json` (Cursor), `mcp_config.json` (Antigravity), `skills/`, `rules/`, `assets/`, README, LICENSE.txt and NOTICE |
-| `providers/openai/<name>/` | OpenAI package manifests. |
+| `plugins/<name>/` | `.claude-plugin/`, `.cursor-plugin/`, `.mcp.json` (Claude), `mcp.json` (Cursor), `mcp_config.json` (Antigravity), `skills/`, `rules/`, README, LICENSE.txt and NOTICE |
+| `providers/openai/<name>/`, `providers/antigravity/<name>/` | Package manifests for the ZIP builds |
 | `plugins/<name>/skill-source.json` | Which Fiest Services skill version was copied in, with each file's hash |
 | `.claude-plugin/marketplace.json`, `.cursor-plugin/marketplace.json` | The marketplaces listing both plugins |
 | `skills.sh.json` | The section titles on the [skills.sh page](https://skills.sh/fiest-oy/fiest-agents); display only |

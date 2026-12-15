@@ -61,16 +61,13 @@ FORBIDDEN_MANIFEST_KEYS = {"mcpServers", "hooks", "commands", "agents", "lspServ
 MARKETPLACES = (".claude-plugin/marketplace.json", ".cursor-plugin/marketplace.json")
 FORBIDDEN_MCP_KEYS = {"headers", "env", "command", "args", "cwd"}
 FORBIDDEN_NAMES = re.compile(r"(^\.env|\.pem$|\.key$|\.p12$|\.pfx$|^AGENTS\.md$|^CLAUDE\.md$)")
-# The only file types Claude's plugin directory accepts from an organization
-# it has not verified: Markdown, text, JSON, YAML and PNG, JPEG, GIF, WebP or
-# ICO images (2 December 2026: it refused Fiest Business for its Cursor .mdc
-# rule; its own checklist also names SVG, its finding does not). It refused
-# CSV too (3 December 2026), so the skill's example sources are Markdown. A
-# file without an extension, such as LICENSE,
-# is refused too, so each plugin's licence is LICENSE.txt.
-DIRECTORY_SUFFIXES = {".md", ".txt", ".json", ".yaml", ".yml", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"}
-# Claude's directory reads the listing icon only from here.
-CLAUDE_ICON = "./.claude-plugin/icon.png"
+# Claude discovers one icon automatically. Extra images or references to
+# image files in other plugin text disqualify even that icon (December 2026).
+DIRECTORY_SUFFIXES = {".md", ".txt", ".json", ".yaml", ".yml"}
+CLAUDE_ICON = ".claude-plugin/icon.png"
+IMAGE_REFERENCE = re.compile(r"\.(?:png|jpe?g|gif|webp|ico|svg|avif|bmp|tiff?)\b", re.I)
+PACKAGE_LOGOS = {"fiest": "assets/fiest.png", "fiest-business": "assets/fiest-restaurants.png"}
+DISPLAY_NAMES = {"fiest": "Fiest", "fiest-business": "Fiest Business"}
 VERSION = re.compile(r"^\d+\.\d+\.\d+$")
 
 
@@ -167,19 +164,19 @@ def check_rules(root: Path, name: str) -> None:
 
 
 def check_antigravity(root: Path, name: str, claude: dict) -> None:
-    """Antigravity (Google's agent, with Gemini) reads .antigravity-plugin/
+    """Antigravity (Google's agent, with Gemini) reads the packaged
     plugin.json, mcp_config.json and rules/*.md. They must say what the
     Claude manifest says."""
-    where = f"plugins/{name}/.antigravity-plugin/plugin.json"
-    manifest = load_json(root / ".antigravity-plugin/plugin.json")
+    where = f"providers/antigravity/{name}/plugin.json"
+    manifest = load_json(ROOT / where)
     for key in ("name", "version", "description", "displayName"):
         if manifest.get(key) != claude.get(key):
             raise Invalid(f"{where}: {key} differs from the Claude manifest")
     if FORBIDDEN_MANIFEST_KEYS & set(manifest):
         raise Invalid(f"{where} declares {sorted(FORBIDDEN_MANIFEST_KEYS & set(manifest))}: keep servers in mcp_config.json")
     logo = manifest.get("logo", "")
-    if not logo.startswith("assets/") or not (root / logo).is_file():
-        raise Invalid(f"{where}: logo {logo!r} must be a file in assets/")
+    if logo != PACKAGE_LOGOS[name]:
+        raise Invalid(f"{where}: logo {logo!r} must be {PACKAGE_LOGOS[name]}")
     prompts = manifest.get("suggestedPrompts")
     if not isinstance(prompts, list) or not 1 <= len(prompts) <= 5 or not all(isinstance(p, str) and p.strip() for p in prompts):
         raise Invalid(f"{where}: suggestedPrompts must be one to five prompts")
@@ -199,9 +196,18 @@ def validate_plugin(name: str) -> dict:
         # Every part of the path, so a folder named .env is caught too.
         if any(FORBIDDEN_NAMES.search(part) for part in file.split("/")):
             raise Invalid(f"plugins/{name}/{file} must not be published")
-        base = file.rsplit("/", 1)[-1]
-        if Path(base).suffix.lower() not in DIRECTORY_SUFFIXES:
-            raise Invalid(f"plugins/{name}/{file}: Claude's plugin directory accepts only Markdown, text, JSON, YAML and PNG, JPEG, GIF, WebP or ICO images")
+        if file == CLAUDE_ICON:
+            continue
+        if Path(file).suffix.lower() not in DIRECTORY_SUFFIXES:
+            raise Invalid(f"plugins/{name}/{file}: Claude's plugin directory accepts only text files and the listing icon here")
+        try:
+            content = (root / file).read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            raise Invalid(f"plugins/{name}/{file}: expected UTF-8 text") from None
+        if IMAGE_REFERENCE.search(content):
+            raise Invalid(f"plugins/{name}/{file}: image reference conflicts with Claude's icon policy")
+    if CLAUDE_ICON not in files or not (root / CLAUDE_ICON).read_bytes().startswith(b"\x89PNG\r\n\x1a\n"):
+        raise Invalid(f"plugins/{name}: missing or invalid {CLAUDE_ICON}")
 
     claude = load_json(root / ".claude-plugin/plugin.json")
     cursor = load_json(root / ".cursor-plugin/plugin.json")
@@ -224,17 +230,16 @@ def validate_plugin(name: str) -> dict:
         raise Invalid(f"plugins/{name}: Claude and Cursor display names differ")
     if openai_plugin.get("name") != OPENAI_NAMES[name]:
         raise Invalid(f"plugins/{name}: OpenAI package is named {openai_plugin.get('name')!r}")
-    if claude.get("icon") != CLAUDE_ICON:
-        raise Invalid(f"plugins/{name}: the Claude icon must be {CLAUDE_ICON}, where Claude's directory reads it")
-    for path in (claude.get("icon"), cursor.get("logo")):
-        if not path or not (root / path).is_file():
-            raise Invalid(f"plugins/{name}: artwork {path!r} is missing")
+    if claude.get("displayName") != DISPLAY_NAMES[name]:
+        raise Invalid(f"plugins/{name}: expected display name {DISPLAY_NAMES[name]}")
+    if "icon" in claude or "logo" in cursor:
+        raise Invalid(f"plugins/{name}: let Claude discover the listing icon automatically")
     # Every file the OpenAI manifest names must be inside the package, which
     # carries assets/ and skills/ beside the manifests.
     for path in re.findall(r'"(\./[^"]+)"', json.dumps(openai_plugin)):
         if not path.startswith("./assets/"):
             raise Invalid(f"plugins/{name}: OpenAI file {path} must be in assets/")
-        if not (root / path).is_file():
+        if path != "./" + PACKAGE_LOGOS[name]:
             raise Invalid(f"plugins/{name}: OpenAI artwork {path} is missing")
 
     check_mcp(load_json(root / ".mcp.json"), name, f"plugins/{name}/.mcp.json")
@@ -307,6 +312,14 @@ def validate() -> list[dict]:
     return results
 
 
+def package_assets_and_skills(root: Path) -> list[tuple[str, Path]]:
+    """Both ZIP formats use the same icon bytes under their existing asset path."""
+    skills = root / "skills"
+    return [(PACKAGE_LOGOS[root.name], root / CLAUDE_ICON)] + [
+        (f"skills/{name}", skills / name) for name in walk(skills)
+    ]
+
+
 def package_openai(output: Path) -> list[Path]:
     """One ZIP per plugin: OpenAI plugin.json and mcp.json at the root, with
     the plugin's assets, skills and notices beside them."""
@@ -324,8 +337,7 @@ def package_openai(output: Path) -> list[Path]:
             ("LICENSE", root / "LICENSE.txt"),
             ("NOTICE.md", root / "NOTICE.md"),
         ]
-        for folder in ("assets", "skills"):
-            members += [(f"{folder}/{name}", root / folder / name) for name in walk(root / folder)]
+        members += package_assets_and_skills(root)
         archive = output / f"{plugin['name']}-openai-{plugin['version']}.zip"
         write_zip(archive, members)
         built.append(archive)
@@ -360,20 +372,20 @@ def package_antigravity(output: Path, base_url: str | None = None) -> list[Path]
     entries = []
     for plugin in results:
         root = ROOT / "plugins" / plugin["name"]
+        manifest_path = ROOT / "providers/antigravity" / plugin["name"] / "plugin.json"
         members: list[tuple[str, Path]] = [
-            ("plugin.json", root / ".antigravity-plugin/plugin.json"),
+            ("plugin.json", manifest_path),
             ("mcp_config.json", root / "mcp_config.json"),
             ("README.md", root / "README.md"),
             ("LICENSE", root / "LICENSE.txt"),
             ("NOTICE.md", root / "NOTICE.md"),
         ]
         members += [(f"rules/{rule.name}", rule) for rule in sorted((root / "rules").glob("*.md"))]
-        for folder in ("assets", "skills"):
-            members += [(f"{folder}/{name}", root / folder / name) for name in walk(root / folder)]
+        members += package_assets_and_skills(root)
         archive = output / f"{plugin['name']}-antigravity-{plugin['version']}.zip"
         digest = write_zip(archive, members)
         built.append(archive)
-        manifest = load_json(root / ".antigravity-plugin/plugin.json")
+        manifest = load_json(manifest_path)
         entry = {key: manifest[key] for key in ("name", "displayName", "version", "description", "author", "homepage", "keywords", "license", "repository", "suggestedPrompts") if key in manifest}
         if base_url:
             entry["source"] = {"type": "archive", "url": f"{base_url}/{archive.name}", "sha256": digest}

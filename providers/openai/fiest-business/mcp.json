@@ -8,6 +8,10 @@
         "com.openai": {
           "auth": {
             "type": "oauth",
+            "authorizationUrl": "https://auth.fiest.io/api/auth/oauth2/authorize",
+            "tokenUrl": "https://auth.fiest.io/api/auth/oauth2/token",
+            "registrationUrl": "https://auth.fiest.io/api/auth/oauth2/register",
+            "client": { "mode": "dcr" },
             "baseScopes": [
               "openid",
               "offline_access"

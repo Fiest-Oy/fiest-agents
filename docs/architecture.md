@@ -33,10 +33,15 @@ Both ZIP builds copy the single Claude icon to the corresponding path in
 field is omitted because another reference to an image inside the plugin
 can disqualify the icon during Claude's directory review.
 
-The MCP configurations hold one server each, with only the reviewed URL: no
-headers, tokens, commands or environment. The OpenAI configuration requests the
-reviewed OAuth scopes; requesting them asks for consent and never grants a
-permission. Fiest's OAuth and its checks on every request stay authoritative.
+Each MCP configuration declares one server. OpenAI also requires the
+authorization, token and registration URLs for that server and a dynamic
+client. The package contains no credentials. Requesting the reviewed OAuth
+scopes asks for consent and never grants a permission. Fiest's OAuth and its checks on every request stay authoritative.
+
+The Claude directory shows `privacyPolicyUrl`, `supportUrl` and
+`termsOfServiceUrl` from the plugin manifest. Its validator reports an
+`UNKNOWN_KEY` warning for each because Claude Code ignores listing links
+at runtime. Keep all three. Check the listing preview after validation.
 
 ## Validation
 

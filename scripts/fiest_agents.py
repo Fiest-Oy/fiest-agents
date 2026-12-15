@@ -47,6 +47,10 @@ CLAUDE_NAMES = {**PLUGIN_NAMES, "fiest": "dine-with-fiest"}
 ANTIGRAVITY_NAMES = {"fiest-business": "fiest", "fiest": "fiest"}
 ANTIGRAVITY_TOOL_NAME_LIMIT = 64
 ANTIGRAVITY_TOOL_NAME_ROOM = 39
+OPENAI_OAUTH_BASE = {
+    "fiest": "https://app-api.fiest.io/oauth/oauth2",
+    "fiest-business": "https://auth.fiest.io/api/auth/oauth2",
+}
 # What each OpenAI package always asks for. The default scopes are checked
 # against Fiest Services' reviewed list by its skill sync.
 OPENAI_BASE_SCOPES = {
@@ -64,6 +68,11 @@ FORBIDDEN_NAMES = re.compile(r"(^\.env|\.pem$|\.key$|\.p12$|\.pfx$|^AGENTS\.md$|
 DIRECTORY_SUFFIXES = {".md", ".txt", ".json", ".yaml", ".yml"}
 CLAUDE_ICON = ".claude-plugin/icon.png"
 IMAGE_REFERENCE = re.compile(r"\.(?:png|jpe?g|gif|webp|ico|svg|avif|bmp|tiff?)\b", re.I)
+# Setup instructions belong in the repository README, outside the two submissions.
+INSTALL_COMMAND = re.compile(
+    r"(?im)^\s*(?:/plugin\s+(?:install|marketplace)|(?:codex|agy)\s+plugin\s+"
+    r"(?:add|install|marketplace)|claude\s+--plugin-dir|(?:npm|npx|pnpm|bunx)\s+)"
+)
 PACKAGE_LOGOS = {"fiest": "assets/fiest.png", "fiest-business": "assets/fiest-restaurants.png"}
 DISPLAY_NAMES = {"fiest": "Fiest", "fiest-business": "Fiest Business"}
 VERSION = re.compile(r"^\d+\.\d+\.\d+$")
@@ -136,6 +145,18 @@ def check_mcp(config: dict, plugin: str, where: str, *, openai: bool = False, an
         base, default = auth.get("baseScopes"), auth.get("defaultScopes")
         if server.get("type") != "streamable-http" or auth.get("type") != "oauth":
             raise Invalid(f"{where}: must be streamable-http with OAuth")
+        issuer = OPENAI_OAUTH_BASE[plugin]
+        expected = {
+            "authorizationUrl": f"{issuer}/authorize",
+            "tokenUrl": f"{issuer}/token",
+            "registrationUrl": f"{issuer}/register",
+            "client": {"mode": "dcr"},
+        }
+        for field, value in expected.items():
+            if auth.get(field) != value:
+                raise Invalid(f"{where}: {field} must match the reviewed OAuth configuration")
+        if set(auth) - {"type", "baseScopes", "defaultScopes"} - set(expected):
+            raise Invalid(f"{where}: unexpected OAuth fields")
         if base != OPENAI_BASE_SCOPES[plugin]:
             raise Invalid(f"{where}: baseScopes must be {OPENAI_BASE_SCOPES[plugin]}")
         if not isinstance(default, list) or not set(base) <= set(default):
@@ -204,6 +225,8 @@ def validate_plugin(name: str) -> dict:
             content = (root / file).read_text(encoding="utf-8")
         except UnicodeDecodeError:
             raise Invalid(f"plugins/{name}/{file}: expected UTF-8 text") from None
+        if INSTALL_COMMAND.search(content):
+            raise Invalid(f"plugins/{name}/{file}: keep installation commands in the repository README")
         if IMAGE_REFERENCE.search(content):
             raise Invalid(f"plugins/{name}/{file}: image reference conflicts with Claude's icon policy")
     if CLAUDE_ICON not in files or not (root / CLAUDE_ICON).read_bytes().startswith(b"\x89PNG\r\n\x1a\n"):
@@ -232,6 +255,12 @@ def validate_plugin(name: str) -> dict:
         raise Invalid(f"plugins/{name}: OpenAI package is named {openai_plugin.get('name')!r}")
     if claude.get("displayName") != DISPLAY_NAMES[name]:
         raise Invalid(f"plugins/{name}: expected display name {DISPLAY_NAMES[name]}")
+    # Claude Code ignores these fields, but the directory uses all three.
+    interface = openai_plugin["extensions"]["com.openai"]["interface"]
+    for field in ("privacyPolicy", "support", "termsOfService"):
+        url = claude.get(field + "Url")
+        if not isinstance(url, str) or not url.startswith("https://fiest.io/") or url != interface.get(field + "URL"):
+            raise Invalid(f"plugins/{name}: {field}Url must match the Fiest listing link in both providers")
     if "icon" in claude or "logo" in cursor:
         raise Invalid(f"plugins/{name}: let Claude discover the listing icon automatically")
     # Every file the OpenAI manifest names must be inside the package, which

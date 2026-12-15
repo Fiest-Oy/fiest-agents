@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Fiest's MCP plugins: Fiest Business for restaurant teams, and Fiest for people who eat at Fiest restaurants.",
-    "version": "0.4.1"
+    "version": "0.4.2"
   },
   "plugins": [
     {
@@ -15,7 +15,7 @@
       "description": "Review sales, refunds, orders and stock in your Fiest restaurant, and prepare menu, task, campaign and invoice changes for your approval."
     },
     {
-      "name": "fiest-app",
+      "name": "dine-with-fiest",
       "source": "./plugins/fiest",
       "description": "Find restaurants that use Fiest, check their menus and allergens, book or cancel a table, and see your own stamps and rewards with your Fiest account."
     }

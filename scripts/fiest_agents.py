@@ -35,12 +35,10 @@ ENDPOINTS = {
 # live Fiest Business listing was uploaded as `fiest`, and its MCP mapping
 # must stay the same. Users see the display names.
 OPENAI_NAMES = {"fiest-business": "fiest", "fiest": "fiest-app"}
-# The name Claude Code and Cursor install each plugin under. Claude's directory
-# refused `fiest` as too close to another listed plugin (3 December 2026), so
-# the Fiest plugin is `fiest-app`, as its OpenAI package already was. Its folder
-# stays plugins/fiest: Claude's submission is locked to that folder.
+# Claude's directory rejected fiest-app. Keep the existing install name in
+# Cursor and Antigravity and the same source folders for every provider.
 PLUGIN_NAMES = {"fiest-business": "fiest-business", "fiest": "fiest-app"}
-PLUGIN_FOLDERS = {plugin: folder for folder, plugin in PLUGIN_NAMES.items()}
+CLAUDE_NAMES = {**PLUGIN_NAMES, "fiest": "dine-with-fiest"}
 # Antigravity calls a plugin's tool mcp_<plugin>_<server>_<tool> and drops a
 # tool whose full name is over 64 characters. Under the server name
 # fiest-business it dropped nine Business tools (1 December 2026), so its
@@ -169,7 +167,9 @@ def check_antigravity(root: Path, name: str, claude: dict) -> None:
     Claude manifest says."""
     where = f"providers/antigravity/{name}/plugin.json"
     manifest = load_json(ROOT / where)
-    for key in ("name", "version", "description", "displayName"):
+    if manifest.get("name") != PLUGIN_NAMES[name]:
+        raise Invalid(f"{where}: expected install name {PLUGIN_NAMES[name]}")
+    for key in ("version", "description", "displayName"):
         if manifest.get(key) != claude.get(key):
             raise Invalid(f"{where}: {key} differs from the Claude manifest")
     if FORBIDDEN_MANIFEST_KEYS & set(manifest):
@@ -213,9 +213,9 @@ def validate_plugin(name: str) -> dict:
     cursor = load_json(root / ".cursor-plugin/plugin.json")
     openai_root = ROOT / "providers" / "openai" / name
     openai_plugin = load_json(openai_root / "plugin.json")
-    for label, manifest in (("Claude", claude), ("Cursor", cursor)):
-        if manifest.get("name") != PLUGIN_NAMES[name]:
-            raise Invalid(f"{label} manifest of plugins/{name} is named {manifest.get('name')!r}, expected {PLUGIN_NAMES[name]!r}")
+    for label, manifest, names in (("Claude", claude, CLAUDE_NAMES), ("Cursor", cursor, PLUGIN_NAMES)):
+        if manifest.get("name") != names[name]:
+            raise Invalid(f"{label} manifest of plugins/{name} is named {manifest.get('name')!r}, expected {names[name]!r}")
         if FORBIDDEN_MANIFEST_KEYS & set(manifest):
             raise Invalid(f"{label} manifest of plugins/{name} declares {sorted(FORBIDDEN_MANIFEST_KEYS & set(manifest))}: keep servers in the MCP files")
     version = claude.get("version", "")
@@ -284,7 +284,9 @@ def validate() -> list[dict]:
     if (ROOT / "plugins").is_symlink():
         raise Invalid("symlinks are not allowed: plugins")
     plugin_dirs = sorted(p.name for p in (ROOT / "plugins").iterdir() if p.is_dir() or p.is_symlink())
-    for marketplace in MARKETPLACES:
+    normalized = []
+    for marketplace, names in zip(MARKETPLACES, (CLAUDE_NAMES, PLUGIN_NAMES)):
+        folders = {install: folder for folder, install in names.items()}
         data = load_json(ROOT / marketplace)
         if not isinstance(data.get("name"), str) or not data["name"]:
             raise Invalid(f"{marketplace} needs a name")
@@ -293,20 +295,21 @@ def validate() -> list[dict]:
         if not isinstance(data.get("plugins"), list):
             raise Invalid(f"{marketplace} needs a plugins list")
         listed = [entry.get("name") for entry in data.get("plugins", [])]
-        expected = sorted(PLUGIN_NAMES.get(folder, folder) for folder in plugin_dirs)
+        expected = sorted(names.get(folder, folder) for folder in plugin_dirs)
         if sorted(listed) != expected:
             raise Invalid(f"{marketplace} lists {listed}, but plugins/ holds {expected}")
+        entries = []
         for entry in data["plugins"]:
-            folder = PLUGIN_FOLDERS.get(entry["name"], entry["name"])
+            folder = folders.get(entry["name"], entry["name"])
             if entry.get("source") != f"./plugins/{folder}":
                 raise Invalid(f"{marketplace}: {entry['name']} must come from ./plugins/{folder}")
-    claude_market = load_json(ROOT / MARKETPLACES[0])
-    cursor_market = load_json(ROOT / MARKETPLACES[1])
-    if claude_market["plugins"] != cursor_market["plugins"]:
+            entries.append({**entry, "name": folder})
+        normalized.append(entries)
+    if normalized[0] != normalized[1]:
         raise Invalid("The Claude and Cursor marketplaces list different plugins")
     results = [validate_plugin(name) for name in plugin_dirs]
-    for entry in claude_market["plugins"]:
-        manifest = load_json(ROOT / "plugins" / PLUGIN_FOLDERS[entry["name"]] / ".claude-plugin/plugin.json")
+    for entry in normalized[0]:
+        manifest = load_json(ROOT / "plugins" / entry["name"] / ".claude-plugin/plugin.json")
         if entry.get("description") != manifest.get("description"):
             raise Invalid(f"marketplaces: {entry['name']}'s description differs from its plugin")
     return results

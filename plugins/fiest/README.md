@@ -25,7 +25,7 @@ Anyone with a Fiest account can connect: the account you use in the Fiest app.
 
 ```text
 /plugin marketplace add Fiest-Oy/fiest-agents
-/plugin install fiest-app@fiest-agents
+/plugin install dine-with-fiest@fiest-agents
 ```
 
 To try a checkout instead, run `claude --plugin-dir ./plugins/fiest` from the
@@ -36,7 +36,7 @@ a team marketplace. The plugin reads `mcp.json` and
 `rules/no-invented-bookings.md`.
 
 **Codex:** `codex plugin marketplace add Fiest-Oy/fiest-agents`, then
-`codex plugin add fiest-app@fiest-agents`.
+`codex plugin add dine-with-fiest@fiest-agents`.
 
 **Antigravity (Gemini):** build the package from a checkout
 (`python3 scripts/fiest_agents.py package-antigravity --output dist/agy`), unzip

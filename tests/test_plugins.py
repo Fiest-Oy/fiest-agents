@@ -106,6 +106,21 @@ class Validate(unittest.TestCase):
             "must not be published",
         )
 
+    def test_consumer_install_names_are_provider_specific(self) -> None:
+        for provider, expected in (("claude", "dine-with-fiest"), ("cursor", "fiest-app")):
+            folder = f".{provider}-plugin"
+            market = fa.load_json(REPO / folder / "marketplace.json")
+            consumer = next(p for p in market["plugins"] if p["source"] == "./plugins/fiest")
+            self.assertEqual(consumer["name"], expected)
+            manifest = fa.load_json(REPO / "plugins/fiest" / folder / "plugin.json")
+            self.assertEqual(manifest["name"], expected)
+            self.assertEqual(manifest["displayName"], "Fiest")
+        self.assertRefused(
+            lambda root: edit_json(root / ".claude-plugin/marketplace.json",
+                                   lambda d: d["plugins"][1].update(name="fiest-app")),
+            "lists",
+        )
+
     def test_the_marketplaces_list_every_plugin(self) -> None:
         self.assertRefused(
             lambda root: edit_json(

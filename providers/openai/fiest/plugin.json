@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "fiest-app",
-  "version": "0.3.8",
+  "version": "0.3.9",
   "description": "Find restaurants that use Fiest, check their menus and allergens, book or cancel a table, and see your own stamps and rewards with your Fiest account.",
   "author": {
     "name": "Fiest Oy",
@@ -98,7 +98,7 @@
         "demo_recording_url": "https://drive.google.com/file/d/1IowqRzUGDRfMLlYGVSpy1FmI_3qeG-UD/view"
       },
       "publication": {
-        "release_notes": "Version 0.3.8 specifies the OAuth endpoints and dynamic client registration for ChatGPT. The MCP server and requested permissions are unchanged. Find restaurants that use Fiest, read their menus and allergens, book and cancel tables after you confirm the plan, see your own stamps and rewards, and, if you allow it, get suggestions from your taste profile. A phone number is saved to your account only after you enter a texted code on a Fiest page."
+        "release_notes": "Version 0.3.9 specifies the OAuth endpoints and dynamic client registration for ChatGPT. The MCP server and requested permissions are unchanged. Find restaurants that use Fiest, read their menus and allergens, book and cancel tables after you confirm the plan, see your own stamps and rewards, and, if you allow it, get suggestions from your taste profile. A phone number is saved to your account only after you enter a texted code on a Fiest page."
       }
     }
   },

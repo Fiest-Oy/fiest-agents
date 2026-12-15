@@ -1,6 +1,5 @@
 {
   "source": "fiest-services skills/fiest",
-  "notice": "skills/fiest is copied from fiest-services. Edit it there and run bun run mcp:skill:sync -- --agents-root <this checkout>.",
   "skill": "fiest",
   "version": "0.3.3",
   "fingerprint": "4d5a99608bdff00035e35ae3b48324878e027a3d8360c215acdaa4137b82a979",

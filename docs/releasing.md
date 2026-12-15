@@ -14,7 +14,10 @@ The build and CI perform no uploads, deployments or publication.
    Never edit `plugins/*/skills/` here. Change a skill in Services (raising its
    metadata version), then run `bun run mcp:skill:sync -- --agents-root <this
    checkout>` there; it replaces the plugin's `skills/<skill>` folder and its
-   `skill-source.json`. Edit everything else in the plugin folder here. For every
+   `skill-source.json`. Run the Services sync check before the next step.
+   Use `python3 scripts/fiest_agents.py prepare-directory` in this repository
+   after every sync to remove its maintainer command. The source, version,
+   fingerprint and file hashes stay intact. Edit everything else in the plugin folder here. For every
    skill or manifest change, raise the plugin's version in its Claude, Cursor,
    Antigravity and OpenAI manifests together.
 3. Run these commands from the repository root:
@@ -41,6 +44,9 @@ The build and CI perform no uploads, deployments or publication.
    acceptance evidence for packaging-only changes. Server changes need their own
    beta acceptance and production release checks; a README edit does not need
    another production write test.
+
+Fiest `0.3.9` and Fiest Business `0.5.7` omit the maintainer command from
+both skill records. Claude screens text in JSON files as well as documentation.
 
 Fiest `0.3.8` and Fiest Business `0.5.6` supply the three OAuth endpoints
 and dynamic registration mode in each OpenAI ZIP as required by the

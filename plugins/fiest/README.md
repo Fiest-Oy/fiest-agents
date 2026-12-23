@@ -29,6 +29,15 @@ your email or phone. Then try:
 - "What vegan dishes can I eat at Fiest restaurants in Kallio?"
 - "Find a table for two on Friday at 19."
 
+## Meta Muse
+
+Fiest is not in Muse's connector directory yet; Fiest plans to submit it. Until
+it is listed, ask Muse in a chat to create a custom connector for
+`https://app-mcp.fiest.io/mcp`, and sign in on Fiest's page. Meta does not
+review custom connectors. To use the skill, copy its `SKILL.md` into the chat. The
+[repository README](https://github.com/Fiest-Oy/fiest-agents#install) has the
+steps and limits.
+
 ## Access, bookings and allergens
 
 Fiest checks your permissions on every request. Keep sign-in and phone

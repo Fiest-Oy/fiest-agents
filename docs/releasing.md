@@ -236,6 +236,24 @@ agy plugin validate dist/agy/marketplace.json
 Until then, install the unzipped package with `agy plugin install`, then sign
 in under `/plugin` in Antigravity.
 
+## Meta Muse
+
+Muse has no package here: Meta lists connectors, and its skills are built in, so
+only the two MCP servers can be submitted. Both submissions are planned
+(23 December 2026).
+
+With Elias's approval, submit each server separately at
+https://platform.muse.ai/, following Meta's
+[connector guidelines](https://platform.muse.ai/docs). They ask for the endpoint,
+authentication setup, requested scopes, tool documentation with read/write
+classifications, and a dedicated test account, and allow up to 200 tools per
+connector. Enter the test credentials only in Meta's form. Meta reviews risk,
+then each tool, then complete workflows, and does not guarantee approval.
+
+Approved connectors appear in Muse under Settings > Connectors. When one is
+listed, replace the custom connector steps in the repository README and the
+plugin's README.
+
 ## Publish and maintain
 
 After review passes and publication is explicitly approved, make the audited

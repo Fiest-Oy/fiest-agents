@@ -23,6 +23,16 @@ permissions. Then try:
 - "Summarize last week's sales and refunds."
 - "Help me prepare an inactive menu draft for review."
 
+## Meta Muse
+
+Fiest Business is not in Muse's connector directory yet; Fiest plans to submit
+it. Until it is listed, ask Muse in a chat to create a custom connector for
+`https://mcp.fiest.io/mcp`, and sign in on Fiest's page. Meta does not review
+custom connectors. To use the skill, copy its `SKILL.md` into the chat, with any
+`references/` files your task needs. The
+[repository README](https://github.com/Fiest-Oy/fiest-agents#install) has the
+steps and limits.
+
 ## Access, files and changes
 
 Fiest checks your role, consent and enabled features on every request.

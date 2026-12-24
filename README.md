@@ -60,6 +60,32 @@ your AI app as well.
 is in the ChatGPT plugin directory. Fiest is in OpenAI's review; until it is
 listed, add `https://app-mcp.fiest.io/mcp` as a custom connector.
 
+**Meta Muse:** neither server is in Muse's connector directory yet. Fiest plans
+to submit both through the
+[Muse Connector Platform](https://platform.muse.ai/). Until they are listed, ask
+[Muse](https://muse.ai/) in a chat to create a
+[custom connector](https://www.meta.com/help/superintelligence/1687253048996149/),
+for example:
+
+```text
+Create a custom connector named Fiest Business for the remote MCP server
+https://mcp.fiest.io/mcp. It uses Streamable HTTP and OAuth.
+```
+
+For Fiest, use the name `Fiest` and `https://app-mcp.fiest.io/mcp`. Sign in only
+on Fiest's own page. Meta does not review custom connectors, and its help page
+does not say which MCP servers they support, so setup may not work for every
+account.
+
+Muse's own [skills](https://www.meta.com/help/superintelligence/2797651547267109/)
+are built in by Meta, which has no official store for adding others, and the
+`npx skills` command above does not install into Muse. To use a Fiest skill,
+copy its `SKILL.md` into a Muse chat and ask Muse to follow it:
+[Fiest Business](plugins/fiest-business/skills/fiest-business/SKILL.md) or
+[Fiest](plugins/fiest/skills/fiest/SKILL.md), also shown on
+[skills.sh](https://skills.sh/fiest-oy/fiest-agents). The Fiest Business skill
+links to files in its `references/` folder; copy the ones your task needs too.
+
 ## What they can do
 
 **Fiest Business** summarizes sales, VAT, accounting and refunds, inspects
